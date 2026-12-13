@@ -3,6 +3,22 @@ import { Lock, Users } from 'lucide-react';
 import { FANCLUB, LINK_EXP_RULES, LINK_LEVELS, LINK_TYPES } from '../data/linkupData.js';
 import { SectionHeader, fmt } from './ui.jsx';
 
+function GiftArtwork({ gift }) {
+  const [failed, setFailed] = useState(false);
+  if (!gift.image || failed) {
+    return <span className="flex h-14 items-center justify-center text-3xl">{gift.emoji}</span>;
+  }
+  return (
+    <img
+      src={gift.image}
+      alt={gift.name}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="mx-auto h-14 w-14 object-contain drop-shadow-md"
+    />
+  );
+}
+
 function LinkExplorer() {
   const [typeId, setTypeId] = useState('couple');
   const [level, setLevel] = useState(4);
@@ -15,7 +31,7 @@ function LinkExplorer() {
         <div className="p-6 sm:p-8">
           <h3 className="text-2xl font-bold">LINK relationships</h3>
           <p className="mt-2 text-sm text-linkup-muted">
-            Make it official with the people who matter. Send a special LINK gift to ask, then level up your LINK together to unlock matching effects.
+            Make it official with the people who matter. Send a LINK invite via DM — split the gift cost 50/50 or pay in full (auto-refunded after 48h if unanswered) — then level up your LINK together to unlock matching effects.
           </p>
 
           <div role="tablist" className="mt-6 grid grid-cols-3 gap-2">
@@ -54,8 +70,8 @@ function LinkExplorer() {
           <div className="mt-2 grid grid-cols-3 gap-2">
             {type.gifts.map((g, i) => (
               <div key={g.name} className="rounded-xl bg-linkup-surface-light p-3 text-center">
-                <span className="text-3xl">{g.emoji}</span>
-                <p className="mt-1 text-xs font-semibold">{g.name}</p>
+                <GiftArtwork gift={g} />
+                <p className="mt-1.5 text-xs font-semibold">{g.name}</p>
                 <p className="text-xs text-linkup-gold">🪙 {fmt(g.tokens)}</p>
                 <p className="text-[10px] text-linkup-muted">Tier {i + 1}</p>
               </div>
@@ -77,7 +93,9 @@ function LinkExplorer() {
           <ol className="mt-4 space-y-2">
             {LINK_LEVELS.map((l) => {
               const unlocked = l.level <= level;
-              const title = l.typePrefixed ? `${type.label} ${l.reward}` : l.reward;
+              const named = type.rewards?.[l.level];
+              const baseTitle = l.typePrefixed ? `${type.label} ${l.reward}` : l.reward;
+              const title = named && l.level < 6 ? `${baseTitle} — ${named}` : (named || baseTitle);
               return (
                 <li key={l.level}>
                   <button

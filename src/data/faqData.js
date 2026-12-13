@@ -9,7 +9,7 @@ export const FAQS = [
   },
   {
     q: 'Can I use LinkUp for both international and local matchmaking?',
-    a: 'Yes. The Connect section lets 18+ Veriff-verified members discover matches nearby in their city or internationally worldwide. Profiles include native and learning languages, MBTI, zodiac, interests, and what you are looking for (Friendship, Casual, Long-term, or Marriage).',
+    a: 'Yes. While LinkUp is open to users aged 13+, the Connect matchmaking section is strictly restricted to 18+ Veriff-verified real people (no AI personas or bots). Discover matches nearby in your city or internationally worldwide, with native and learning languages, MBTI, zodiac, interests, and relationship goals (Friendship, Casual, Long-term, or Marriage).',
   },
   {
     q: 'How does language learning and AI translation work?',
@@ -21,6 +21,6 @@ export const FAQS = [
   },
   {
     q: 'Is LinkUp free to download on iPhone and Android?',
-    a: 'Yes, LinkUp is free to join and use on iOS (App Store) and Android (Google Play or direct Android APK). Optional VIP and VIP-X memberships unlock unlimited AI translation, unlimited room time, higher room exposure, matchmaking extras, and creator payout tools.',
+    a: 'Yes, LinkUp is free to join and use on iOS (App Store) and Android (Google Play or direct Android APK). Optional VIP and VIP-X memberships unlock unlimited AI translation, unlimited room time, higher room exposure, creator payout tools, and VIP-X extras like unlimited AI live captions, Saved Live Streams (watch, clip & download), Connect matchmaking, seeing who liked your profile, and a LinkUP Gradient profile name on VIP-X Lifetime.',
   },
 ];

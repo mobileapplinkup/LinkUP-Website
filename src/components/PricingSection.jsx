@@ -220,7 +220,6 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
             features={[
               'Everything in VIP',
               '10× room exposure',
-              'Matchmaking',
               ...VIPX_EXTRAS,
             ]}
             cta={user ? `Get VIP-X (${fmtUsd(vipxPrice.web)}${vipxMeta.suffix})` : 'Sign in for 10% off VIP-X'}
@@ -237,6 +236,9 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
           </span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck size={14} className="text-linkup-success" /> Syncs instantly to your LinkUp iOS &amp; Android account
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Sparkles size={14} className="text-linkup-gold" /> Active VIP members can upgrade to VIP-X in-app by paying only the difference
           </span>
         </div>
 

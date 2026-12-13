@@ -6,7 +6,7 @@
 - Support: support@linkupmobile.xyz
 - Platforms: iOS (Apple App Store), Android (Google Play & Direct Android APK)
 - Android Package: com.linkup.linkup
-- Pricing: Free to download and use; optional VIP ($9.99/mo) and VIP-X ($20/mo, $200/yr, or $500 lifetime)
+- Pricing: Free to download and use; optional VIP ($9.99/mo, $100/yr, or $250 lifetime in-app; 10% off on web) and VIP-X ($20/mo, $200/yr, or $500 lifetime in-app; 10% off on web); +10% bonus tokens on web top-ups
 
 ## Core Features
 
@@ -19,13 +19,13 @@
 
 ### 2. Live Video Streaming (Solo & Group Live)
 - Go live with full-screen solo video streams or group live streams with guest video tiles.
-- Real-time chat, live gifting, viewer lists, and Host Fanclubs.
+- Real-time chat, live gifting, viewer lists, Host Fanclubs, and VIP-X Saved Live Streams (7-day private replays, Clip Editor to Moments/Shorts, and download to device).
 
 ### 3. International & Local Matchmaking (Connect)
 - Meet language partners, friends, and romantic matches locally (Nearby / City) or internationally across cultures.
-- 18+ age-verified matchmaking section powered by Veriff identity verification.
+- 18+ age-verified matchmaking section powered by Veriff identity verification (strictly for real people — AI personas, bots, and fabricated identities are prohibited).
 - Rich profiles featuring native and learning languages (1–5 fluency scale), MBTI, zodiac sign, blood type, occupation, hobbies, places visited, and relationship goals (Friendship, Casual, Long-term, Marriage).
-- Location and gender filters, Profile Boosts, and VIP-X advanced matchmaking.
+- Location and gender filters, Profile Boosts, VIP-X advanced matchmaking, Hearts (see who liked your profile), and VIP-X Lifetime LinkUP Gradient profile name.
 
 ### 4. Language Learning & Exchange (19 Languages + AI Translation)
 - Supports 19 profile languages: English, Japanese, Spanish, French, German, Korean, Chinese (Simplified), Chinese (Traditional), Portuguese, Arabic, Russian, Italian, Hindi, Thai, Vietnamese, Turkish, Indonesian, Dutch, and Swedish.
@@ -36,12 +36,13 @@
 - Direct Messages and group chats with AI translation, voice messages, room invites, self-destructing messages (VIP), and Block Unknown Chat protection.
 
 ### 6. LINK Relationships & Host Fanclubs
-- Official LINK slots: Couple (1 slot), Bestie (5 slots), and Family (2 slots).
+- 12 official LINK slots: Couple (1 slot), Bestie (5 slots), and Family (6 slots).
+- LINK invites are sent via DM using exclusive tier gifts (Couple: 1,000 / 3,000 / 9,000 tokens; Bestie & Family: 500 / 2,000 / 6,000 tokens) with Split 50/50 or Pay in Full options (auto-refunded if expired after 48 hours).
 - Unlimited daily LINK EXP earned together in Voice/Live rooms (1 base EXP per 10 minutes) and by gifting (1 base EXP per 10 tokens), leveling from Level 0 to Level 6 (0 to 200,000 XP) with Avatar Effects, Chat Bubbles, Entry Effects, Special Gifts, and up to 1.75x EXP boosts.
-- Host Fanclubs (unlocking at Room Level 5) with monthly/yearly membership, 5 Fan Levels (0 to 30,000 XP), fan XP tasks, fan comment bubbles, exclusive gift rewards, and exclusive fan badges.
+- Host Fanclubs (unlocking at Room Level 5) with monthly/yearly membership, 5 Fan Levels (0 to 30,000 XP), fan XP tasks, and 6 fanclub perks (Fan Medal, Fan Exclusive Comment Bubble, exclusive gift rewards, Fan Entrance Effect, Priority Stage Access, and Exclusive Fan Badge).
 
 ## Safety & Legal
-- 18+ community with Veriff age verification, One Device One Account policy, Firebase App Check integrity, and evidence-based moderation.
+- 13+ global community with strict 18+ Veriff age verification for Matchmaking (Connect) and creator payouts, real-people-only Connect policy (no AI personas or bots), One Device One Account policy, Firebase App Check integrity, evidence-based moderation (mandatory screenshot/video proof), and law enforcement reporting for illegal conduct.
 - Privacy Policy: https://linkupmobile.xyz/#legal/privacy
 - Terms of Service: https://linkupmobile.xyz/#legal/terms
 - Community & Safety: https://linkupmobile.xyz/#legal/safety

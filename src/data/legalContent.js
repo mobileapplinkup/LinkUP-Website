@@ -1,12 +1,13 @@
 // Synced from the LinkUp Flutter app:
-// C:\Users\casas\Desktop\voiceroom\lib\screens\profile\settings\legal_documents_screen.dart
+// C:\Users\casas\OneDrive\Desktop\voiceroom\lib\screens\profile\settings\legal_documents_screen.dart
 import { APP } from './linkupData.js';
 
 export const LEGAL_META = {
   company: 'LinkUp',
   website: APP.websiteUrl,
   effectiveDate: 'November 15, 2026',
-  minAge: 18,
+  minAge: 13,
+  connectMinAge: 18,
 };
 
 export const LEGAL_DOCS = [
@@ -58,7 +59,7 @@ export const LEGAL_DOCS = [
       },
       {
         h: '4. Data Sharing & Disclosure',
-        p: ['We do not sell your personal information to third parties. We share data only with the service providers listed in Section 2 to operate the Services, when required by United States law or valid legal process, or when necessary to prevent imminent physical harm or child exploitation.'],
+        p: ['We do not sell your personal information to third parties. We share data only with the service providers listed in Section 2 to operate the Services, when required by law or valid legal process, or with local authorities and law enforcement agencies if anything illegal is done on the LinkUP platform or when necessary to prevent imminent physical harm or child exploitation.'],
       },
       {
         h: '5. Data Retention, Account Deletion & Your Privacy Rights',
@@ -91,7 +92,7 @@ export const LEGAL_DOCS = [
       {
         h: '1. Eligibility & Account Registration',
         p: [
-          `LinkUp is a global language learning, cultural exchange, and social community designed for adults. You must be at least ${LEGAL_META.minAge} years of age to create an account or use LinkUp. Certain features (such as the Connect / Matchmaking section) require completed 18+ identity verification.`,
+          `LinkUp is a global language learning, cultural exchange, and social community open to users aged ${LEGAL_META.minAge} and older. You must be at least ${LEGAL_META.minAge} years of age to create an account or use LinkUp. Users under ${LEGAL_META.connectMinAge} years of age are strictly blocked from accessing the Matchmaking (Connect) section, which is restricted exclusively to adults (${LEGAL_META.connectMinAge}+) who have completed ${LEGAL_META.connectMinAge}+ identity verification.`,
           'To maintain community integrity and prevent ban evasion, LinkUp enforces a strict One Device, One Account policy. You are responsible for maintaining the confidentiality of your login credentials and for all activities that occur under your account.',
         ],
       },
@@ -103,14 +104,18 @@ export const LEGAL_DOCS = [
         ],
       },
       {
-        h: '3. Prohibited Conduct & Permanent Account Deletion',
-        p: ['While we uphold freedom of speech, we are committed to protecting our users from real harm. We reserve the right to suspend (including 3-day or 7-day bans) or permanently delete a user\'s account immediately and without refund if we determine that the user is engaging in any of the following:'],
+        h: '3. Prohibited Conduct, Account Termination & Law Enforcement Reporting',
+        p: [
+          'While we uphold freedom of speech, we are committed to protecting our users from real harm. LinkUP reserves the right to suspend (including 3-day or 7-day bans) or permanently terminate any account immediately and without refund for violating our policies or engaging in any of the prohibited conduct below.',
+          'Furthermore, LinkUP reserves the right to preserve and report your account information, communications, IP/device records, and any relevant evidence to your local authorities and law enforcement agencies if anything illegal is done on the LinkUP platform.',
+        ],
         list: [
           'Harassment: Harassing, bullying, or engaging in targeted, malicious abuse against other users.',
           'Child Exploitation (Zero Tolerance): Any form of child sexual exploitation and abuse (CSAE), child sexual abuse material (CSAM), grooming, or any conduct that endangers minors.',
           'Stalking: Stalking, cyberstalking, non-consensual tracking, doxxing, or persistent unwanted contact with another user.',
           'Threats & Violence: Making threats of violence, physical harm, death, extortion, or intimidation against any person or group.',
           'Fraud, Scams & Impersonation: Deceiving users for financial gain, phishing, or impersonating another individual or LinkUp staff.',
+          'AI Personas & Alternate Identities in Connect (Matchmaking): Matchmaking in the Connect section is strictly for real people only. LinkUp reserves the right to immediately suspend or permanently delete a user\'s account without refund if they are caught or reported for using AI personas, AI-generated profiles or photos, bots, or any alternate or fabricated identity within the Connect section.',
         ],
       },
       {
@@ -153,21 +158,21 @@ export const LEGAL_DOCS = [
     id: 'safety',
     title: 'Community & Safety',
     sections: [
-      { h: 'Our standard', p: ['LinkUp is for meeting people across languages and cultures. Treat everyone with respect, on stage, in chat, and in your posts.'] },
+      { h: 'Our standard', p: ['LinkUp is open to users aged 13+ for meeting people across languages and cultures, while Matchmaking (Connect) is strictly restricted to 18+ identity-verified adults. Treat everyone with respect, on stage, in chat, and in your posts.'] },
       {
         h: 'Not allowed',
         list: [
-          'Anyone under the minimum age, or any content that sexualizes minors. We report child sexual abuse material to the authorities.',
-          'Harassment, hate speech, threats, or bullying.',
+          'Anyone under 13 on LinkUp, anyone under 18 in Matchmaking (Connect), or any content that sexualizes or endangers minors. We report child sexual abuse material and illegal conduct to local authorities and law enforcement.',
+          'Harassment, bullying, stalking, doxxing, or threats of violence.',
+          'AI personas, AI-generated profiles or photos, bots, or fabricated/alternate identities in Connect (Matchmaking) — Connect is strictly for real people only.',
           'Nudity or sexual content in rooms, Moments, or profile photos.',
-          'Scams, fraud, selling tokens or accounts, or asking for money outside LinkUp.',
-          'Impersonation or fake profiles.',
-          'Violence, self-harm promotion, or illegal activity.',
+          'Scams, fraud, selling tokens or accounts, or impersonating another person or LinkUp staff.',
+          'Illegal activity, violence, or self-harm promotion.',
         ],
       },
-      { h: 'Age verification', p: ['LinkUp uses Veriff to verify age and identity for features such as creator payouts. Verified members can show an age verification badge.'] },
-      { h: 'Tools that protect you', list: ['Report and block any user from their profile, a room, or a chat.', 'Block Unknown Chat (VIP) makes strangers send a gift before they can message you.', 'Room hosts and moderators can mute, remove, and manage people in their rooms.', 'Hide your visits (VIP) so others do not see that you viewed their profile.'] },
-      { h: 'Reporting', p: [`Use the in-app report button, or go to Profile → Settings → Help & Support. For urgent safety concerns, contact ${APP.supportEmail}. If someone is in immediate danger, contact local emergency services.`] },
+      { h: 'Age verification', p: ['LinkUp uses Veriff to verify 18+ age and identity for Matchmaking (Connect) and creator payouts. Verified members can show an age verification badge.'] },
+      { h: 'Tools that protect you', list: ['Report and block any user from their profile, a room, or a chat.', 'Evidence-based moderation: reports require screenshot or video proof so our team can review accurately and fairly.', 'Block Unknown Chat (VIP) makes strangers send a gift before they can message you.', 'Room hosts and moderators can mute, remove, and manage people in their rooms.', 'Hide your visits (VIP) so others do not see that you viewed their profile.'] },
+      { h: 'Reporting', p: [`Use the in-app report button (with screenshot or video proof), or go to Profile → Settings → Help & Support. For urgent safety concerns, contact ${APP.supportEmail}. If someone is in immediate danger, contact local emergency services.`] },
     ],
   },
   {
@@ -178,14 +183,14 @@ export const LEGAL_DOCS = [
       {
         h: 'Delete your account',
         list: [
-          'Open LinkUp and go to Profile → Settings → Help & Support.',
-          'Send a ticket titled "Delete my account" from the account you want deleted.',
+          'Open LinkUp and go to Profile → Settings → Account → Delete Account.',
+          'Review the permanent deletion warning and type DELETE to confirm immediate deletion.',
           `Can't sign in? Email ${APP.supportEmail} from the address on your account and include your @username.`,
         ],
       },
-      { h: 'What gets deleted', p: ['Your profile, photos, posts, Shorts, and messages are deleted. Unused tokens, unclaimed diamonds, and active subscriptions are lost and cannot be refunded, so cancel subscriptions in the App Store or Google Play first. Some records may be kept as described in the Privacy Policy.'] },
-      { h: 'Purchases and refunds', p: ['Tokens and subscriptions are bought through Apple or Google. To ask for a refund, use Apple\'s "Report a Problem" page or Google Play\'s order history.'] },
-      { h: 'Restore purchases', p: ['If a purchase is missing, open the VIP or token store in the app and tap "Restore purchases".'] },
+      { h: 'What gets deleted', p: ['Your profile, photos, Moments, Shorts, messages, connections, and effects are permanently deleted. Unused tokens, unclaimed diamonds, and active subscriptions are lost and cannot be refunded, so cancel subscriptions in the App Store, Google Play, or web billing first. Under our One Device, One Account policy, a new account cannot be created on the same device. Some records may be kept as described in the Privacy Policy.'] },
+      { h: 'Purchases and refunds', p: ['In-app tokens and subscriptions are bought through Apple or Google (use Apple\'s "Report a Problem" page or Google Play\'s order history for store refunds). Web top-ups and web VIP plans are processed securely via Stripe.'] },
+      { h: 'Restore purchases', p: ['If an in-app purchase is missing, open the VIP or token store in the app and tap "Restore purchases".'] },
     ],
   },
 ];

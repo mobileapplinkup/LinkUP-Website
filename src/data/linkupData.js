@@ -1,4 +1,4 @@
-// Product data mirrored from the LinkUp Flutter app (C:\Users\casas\Desktop\voiceroom).
+// Product data mirrored from the LinkUp Flutter app (C:\Users\casas\OneDrive\Desktop\voiceroom).
 // Source files are noted per section — keep these in sync when the app changes.
 // The server (functions/src/catalog) is authoritative; these values are for display.
 
@@ -11,7 +11,7 @@ export const APP = {
   // TODO: replace with the real store listing URLs once published.
   appStoreUrl: '#download',
   playStoreUrl: '#download',
-  // Upload C:\Users\casas\Desktop\voiceroom\build\app\outputs\flutter-apk\app-release.apk
+  // Upload C:\Users\casas\OneDrive\Desktop\voiceroom\build\app\outputs\flutter-apk\app-release.apk
   // to Firebase Storage (bucket: linkup-8394d.firebasestorage.app) at releases/linkup-latest.apk
   // and ensure public read access (or append the Firebase Console download &token=...).
   apkUrl:
@@ -79,8 +79,8 @@ export const APP_TABS = [
     points: [
       'For You and Following feeds',
       'Vertical Shorts video player',
-      'Pay-to-unlock posts (VIP)',
-      'Gifts and comments on posts',
+      'Long posts up to 20,000 chars & Pay-to-Unlock (VIP)',
+      'Gifts, comments & clip highlights from Saved Streams',
     ],
   },
   {
@@ -103,10 +103,11 @@ export const APP_TABS = [
     blurb: 'Make your profile stand out with animated avatar frames, entrance effects, chat bubbles, and a gift wall.',
     points: [
       'Animated avatar frames and entrance effects',
-      'Custom chat bubbles',
+      'Custom chat bubbles & LinkUP Gradient Name (VIP-X Lifetime)',
       'Backpack inventory and gift wall',
       'Gift level and room level badges',
-      'See who visited your profile (VIP)',
+      'Saved Live Streams — watch, clip & download (VIP-X)',
+      'Profile visitors (VIP) & who liked you (VIP-X)',
     ],
   },
 ];
@@ -148,48 +149,40 @@ export const GIFT_PASSES = [
   { name: '30-Day Gift Pass', tier: 'Premium', days: 30, usd: 50, value: '400%+ Value' },
 ];
 
-// lib/models/goodie_bag.dart → GoodieBagData.seasons (150 / 750 / 1550 tokens)
+// functions/src/catalog/rewards.js + lib/models/goodie_bag.dart (150 / 750 / 1550 tokens)
 export const GOODIE_BAGS = [
   {
-    season: 'World Flowers',
+    season: 'Goodie Bag',
     image: null,
     tiers: [
-      { emoji: '🌸', name: 'Cherry Blossom Bag', tokens: 150, people: 4 },
-      { emoji: '🌹', name: 'Rose Garden Bag', tokens: 750, people: 12 },
-      { emoji: '🏵️', name: 'Exotic Bloom Bag', tokens: 1550, people: 25 },
+      { emoji: '🎁', name: 'Tier 1 Goodie Bag', tokens: 150, people: 4 },
+      { emoji: '🎁', name: 'Tier 2 Goodie Bag', tokens: 750, people: 12 },
+      { emoji: '🎁', name: 'Tier 3 Goodie Bag', tokens: 1550, people: 25 },
     ],
   },
   {
-    season: 'Cocktail',
+    season: 'Champagne',
     tiers: [
-      { emoji: '🍹', name: 'Tropical Mix Bag', tokens: 150, people: 4 },
-      { emoji: '🍸', name: 'Martini Bag', tokens: 750, people: 12 },
-      { emoji: '🥃', name: 'Premium Spirit Bag', tokens: 1550, people: 25 },
+      { emoji: '🥂', name: 'Tier 1 Champagne', tokens: 150, people: 4 },
+      { emoji: '🥂', name: 'Tier 2 Champagne', tokens: 750, people: 12 },
+      { emoji: '🥂', name: 'Tier 3 Champagne', tokens: 1550, people: 25 },
     ],
   },
   {
-    season: 'Animal',
+    season: 'Jewelry',
     tiers: [
-      { emoji: '🐹', name: 'Hamster Bag', tokens: 150, people: 4 },
-      { emoji: '🐶', name: 'Puppy Bag', tokens: 750, people: 12 },
-      { emoji: '🦁', name: 'Royal Lion Bag', tokens: 1550, people: 25 },
-    ],
-  },
-  {
-    season: 'Delicious Food',
-    tiers: [
-      { emoji: '🍬', name: 'Sweet Treat Bag', tokens: 150, people: 4 },
-      { emoji: '🎂', name: 'Cake Bag', tokens: 750, people: 12 },
-      { emoji: '🍗', name: 'Grand Feast Bag', tokens: 1550, people: 25 },
+      { emoji: '💎', name: 'Tier 1 Jewelry', tokens: 150, people: 4 },
+      { emoji: '💎', name: 'Tier 2 Jewelry', tokens: 750, people: 12 },
+      { emoji: '💎', name: 'Tier 3 Jewelry', tokens: 1550, people: 25 },
     ],
   },
 ];
 
-// lib/models/treasure_chest.dart
+// functions/src/catalog/rewards.js + lib/models/treasure_chest.dart
 export const TREASURE_CHESTS = [
-  { key: 'bronze', name: 'Bronze Chest', tokens: 3750, color: '#E0995A', rewards: ['🎈 Balloons', '🧁 Macaron', '🎸 Guitar', '🦋 Butterfly', '🌹 Rose', '🪙 100 LINK Tokens'] },
-  { key: 'silver', name: 'Silver Chest', tokens: 8000, color: '#DDE3EA', rewards: ['👑 Crown', '🏰 Castle', '🚀 Rocket', '💫 Star Burst', '🎆 Fireworks', '🪙 300 LINK Tokens'] },
-  { key: 'gold', name: 'Gold Chest', tokens: 15500, color: '#FFD86B', rewards: ['🐉 Dragon', '🦄 Unicorn', '🌈 Rainbow', '🎭 Masquerade', '💎 Diamond', '🪙 1,000 LINK Tokens'] },
+  { key: 'bronze', name: 'Bronze Chest', tokens: 3750, color: '#E0995A', rewards: ['🎁 Crystal Rose', '🎁 Desert Rose', '🎁 Penguin Gift', '🎁 Princess Ring', '🎁 Qilin'] },
+  { key: 'silver', name: 'Silver Chest', tokens: 8000, color: '#DDE3EA', rewards: ['💎 Crystal Rose', '💎 Crystal Swan Heart', '💎 Egyptian Pyramid', '💎 Emerald Butterfly', '💎 Romantic Perfume'] },
+  { key: 'gold', name: 'Gold Chest', tokens: 15500, color: '#FFD86B', rewards: ['🏆 Crystal Rose', '🏆 Black Gold VIP', '🏆 Bonfire Couple', '🏆 Couples Tea', '🏆 Starry Rose'] },
 ];
 
 // lib/models/levels.dart → GiftLevels
@@ -213,30 +206,33 @@ export const roomHoursForLevel = (level) => {
   return Math.max(1, Math.round(13000 * Math.pow((l - 1) / 29, 2.5)));
 };
 
-// lib/models/connection.dart
+// lib/models/connection.dart + functions/src/catalog/connections.js
 export const LINK_TYPES = [
   {
     id: 'couple', label: 'Couple', emoji: '💕', color: '#FF3CAC', slots: 1,
+    rewards: { 0: 'Love', 2: 'Love', 4: 'Love', 6: 'Couple Special Gift' },
     gifts: [
-      { emoji: '🧸', name: 'Crystal Bear', tokens: 999 },
-      { emoji: '🌹', name: 'Romantic Gift', tokens: 2999 },
-      { emoji: '🏰', name: 'MyLove', tokens: 9999 },
+      { emoji: '🧸', name: 'Crystal Bear', tokens: 1000, image: '/assets/links/couple/crystal-bear.webp' },
+      { emoji: '💍', name: 'Rose Ring', tokens: 3000, image: '/assets/links/couple/rose-ring.webp' },
+      { emoji: '🏰', name: 'Rose Castle', tokens: 9000, image: '/assets/links/couple/rose-castle.webp' },
     ],
   },
   {
-    id: 'bestie', label: 'Bestie', emoji: '⭐', color: '#3B82F6', slots: 5,
+    id: 'bestie', label: 'Bestie', emoji: '💎', color: '#3B82F6', slots: 5,
+    rewards: { 0: 'Blue Glow', 2: 'The Best', 4: 'Chill Day', 6: 'Bestie Special Gift' },
     gifts: [
-      { emoji: '😎', name: 'Cool Shades', tokens: 599 },
-      { emoji: '🏍️', name: 'Cyber Racer', tokens: 1299 },
-      { emoji: '🛥️', name: 'Golden Yacht', tokens: 5999 },
+      { emoji: '✨', name: 'Sweet Encounter', tokens: 500, image: '/assets/links/bestie/sweet-encounter.webp' },
+      { emoji: '🏎️', name: 'Night Drive', tokens: 2000, image: '/assets/links/bestie/night-drive.webp' },
+      { emoji: '🛥️', name: 'Golden Yacht', tokens: 6000, image: '/assets/links/bestie/golden-yacht.webp' },
     ],
   },
   {
-    id: 'family', label: 'Family', emoji: '🌿', color: '#22C55E', slots: 2,
+    id: 'family', label: 'Family', emoji: '⭐', color: '#EAB308', slots: 6,
+    rewards: { 0: 'Stars', 2: 'In The Clouds', 4: 'Yellow Petals', 6: 'Family Special Gift' },
     gifts: [
-      { emoji: '🌳', name: 'Family Tree', tokens: 499 },
-      { emoji: '👼', name: 'Guardian Angel', tokens: 1299 },
-      { emoji: '👑', name: 'Heritage Crown', tokens: 5999 },
+      { emoji: '🌳', name: 'Coded Tree', tokens: 500, image: '/assets/links/family/coded-tree.webp' },
+      { emoji: '👼', name: 'Guardian Angel', tokens: 2000, image: '/assets/links/family/guardian-angel.webp' },
+      { emoji: '👑', name: "King's Heritage", tokens: 6000, image: '/assets/links/family/kings-heritage.webp' },
     ],
   },
 ];
@@ -271,9 +267,12 @@ export const FANCLUB = {
     { level: 5, xp: 30000 },
   ],
   perks: [
-    { emoji: '💌', name: 'Fan comment bubble' },
+    { emoji: '💜', name: 'Fan Medal' },
+    { emoji: '💌', name: 'Fan Exclusive Comment Bubble' },
     { emoji: '👼', name: 'Exclusive gift rewards' },
-    { emoji: '🏅', name: 'Exclusive fan badge' },
+    { emoji: '🌊', name: 'Fan Entrance Effect' },
+    { emoji: '🎤', name: 'Priority Stage Access' },
+    { emoji: '🏅', name: 'Exclusive Fan Badge' },
   ],
   tasks: [
     { emoji: '🎬', name: 'Stay 30 minutes in Room', xp: '+5 XP' },
@@ -298,13 +297,16 @@ export const VIP_PRICES = {
   },
 };
 
-// lib/services/vip_feature_service.dart — values: true | false | string
+// lib/services/vip_feature_service.dart + profile_screen.dart — values: true | false | string
 export const FEATURE_MATRIX = [
   { feature: 'AI translations', free: '5 / day', vip: 'Unlimited', vipx: 'Unlimited' },
   { feature: 'Voice & live room time', free: '2 hrs / day', vip: 'Unlimited', vipx: 'Unlimited' },
   { feature: 'Learning languages', free: '1', vip: '3', vipx: '3' },
   { feature: 'Room exposure', free: '1×', vip: '5×', vipx: '10×' },
   { feature: 'Diamonds earned on gifts', free: '10%', vip: 'Up to 60%', vipx: 'Up to 60%' },
+  { feature: 'Diamond → Token exchange', free: '1 : 1', vip: '1 : 1.3', vipx: '1 : 1.3' },
+  { feature: 'Long Moments posts', free: '250 chars', vip: '20,000 chars', vipx: '20,000 chars' },
+  { feature: 'Private rooms & live streams', free: false, vip: 'Lv. 20+ Gift', vipx: 'Lv. 20+ Gift' },
   { feature: 'See profile visitors', free: false, vip: true, vipx: true },
   { feature: 'Hide your visits', free: false, vip: true, vipx: true },
   { feature: 'Filter by gender & location', free: false, vip: true, vipx: true },
@@ -317,19 +319,22 @@ export const FEATURE_MATRIX = [
   { feature: 'Block Unknown Chat', free: false, vip: true, vipx: true },
   { feature: 'Creator payouts', free: false, vip: true, vipx: true },
   { feature: 'Ad-free', free: false, vip: true, vipx: true },
-  { feature: 'AI live captions', free: false, vip: false, vipx: true },
-  { feature: 'Save live stream media', free: false, vip: false, vipx: true },
-  { feature: 'Matchmaking', free: false, vip: false, vipx: true },
+  { feature: 'AI live captions', free: false, vip: false, vipx: 'Unlimited' },
+  { feature: 'Save live streams (watch, clip & download)', free: false, vip: false, vipx: true },
+  { feature: 'See who liked your profile (Hearts)', free: false, vip: false, vipx: true },
+  { feature: 'Matchmaking (Connect) & 18+ badge', free: false, vip: false, vipx: true },
   { feature: 'Message memory & chat sync', free: false, vip: false, vipx: true },
+  { feature: 'LinkUP Gradient profile name', free: false, vip: false, vipx: 'Lifetime' },
 ];
 
-// lib/screens/connect/widgets/vip_x_upgrade_sheet.dart + vip_feature_service.dart
+// lib/screens/connect/widgets/vip_x_upgrade_sheet.dart + vip_feature_service.dart + account_settings_screen.dart
 export const VIPX_EXTRAS = [
-  'AI live captions in Voice & Live rooms',
-  'Save live stream media',
-  'Unlimited likes & connections',
-  'View all photos & extended profiles',
-  'Advanced matching & age verification badge',
+  'Unlimited AI live captions in Voice & Live rooms',
+  'Save live streams — watch, clip to Moments/Shorts & download',
+  'See who liked your profile (Hearts tab)',
+  'Matchmaking (Connect), unlimited likes & 18+ verification badge',
+  'View all photos, extended profiles & priority matching',
   'Message memory & chat sync',
+  'LinkUP Gradient profile name (VIP-X Lifetime)',
   'Priority support',
 ];
