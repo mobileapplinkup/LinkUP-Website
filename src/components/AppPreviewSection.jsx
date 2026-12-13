@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
   AudioLines, Backpack, BarChart2, Bell, Bookmark, BookOpen, Check, ChevronDown, ChevronRight, Copy, Eye, Gift,
-  Heart, Lock, MapPin, MessageCircle, Mic, Minus, MoreHorizontal, Play, Plus, Radio, Repeat2, Rocket, Search,
-  Settings, Share2, Sparkles, SquarePen, Star, Trophy, User, UserPlus, Users, Video, X, Zap,
+  Heart, Lock, MapPin, MessageCircle, Mic, Minus, MoreHorizontal, Pause, Play, Plus, Radio, Repeat2, Rocket, Search,
+  Send, Settings, Share2, Sparkles, SquarePen, Star, Trophy, User, UserPlus, Users, Video, X, Zap,
 } from 'lucide-react';
 import { APP_TABS, LANGUAGES, ROOM_TOPICS } from '../data/linkupData.js';
 import { Avatar, Phone, SectionHeader } from './ui.jsx';
@@ -283,101 +283,274 @@ function ConnectScreen() {
   );
 }
 
-/** Mirrors moments_screen.dart + post_card.dart */
+/** Mirrors moments_screen.dart + post_card.dart + shorts_screen.dart + short_card.dart */
 function MomentsScreen() {
+  const [feedTab, setFeedTab] = useState('For You');
+  const [mode, setMode] = useState('moments');
+  const [shortPaused, setShortPaused] = useState(false);
+  const [shortLiked, setShortLiked] = useState(true);
+  const [shortBookmarked, setShortBookmarked] = useState(false);
+
+  const feedTabs = ['For You', 'Following', 'Subscribed'];
+
   return (
     <ScreenShell>
-      {/* Top bar: bar_chart | search pill | orange bolt | bell with badge | edit_note */}
-      <div className="flex items-center gap-1.5 px-3 pb-1.5 pt-1">
-        <BarChart2 size={15} className="shrink-0 text-linkup-purple" />
-        <div className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-full bg-linkup-surface px-2.5 text-[9px] text-linkup-muted">
-          <Search size={11} className="shrink-0" />
-          <span className="truncate">Search @user, #hashtag</span>
-        </div>
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-linkup-orange/15">
-          <Zap size={13} className="text-linkup-orange" />
-        </span>
-        <span className="relative shrink-0">
-          <Bell size={15} className="text-white/90" />
-          <span className="absolute -right-1 -top-1 flex h-3 min-w-[12px] items-center justify-center rounded-full bg-[#EC4899] px-0.5 text-[7px] font-bold">
-            3
+      <div className="flex h-full flex-col">
+        {/* Top bar: bar_chart | search pill | orange bolt | bell with badge | edit_note */}
+        <div className="flex shrink-0 items-center gap-1.5 px-3 pb-1.5 pt-1">
+          <BarChart2 size={15} className="shrink-0 text-linkup-purple" />
+          <div className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-full bg-linkup-surface px-2.5 text-[9px] text-linkup-muted">
+            <Search size={11} className="shrink-0" />
+            <span className="truncate">Search @user, #hashtag</span>
+          </div>
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-linkup-orange/15">
+            <Zap size={13} className="text-linkup-orange" />
           </span>
-        </span>
-        <SquarePen size={15} className="shrink-0 text-white/90" />
-      </div>
-
-      {/* Tab row: For You / Following / Subscribed + Moments/Shorts pill */}
-      <div className="flex items-center justify-between border-b border-white/10 px-3 pb-1.5">
-        <div className="flex gap-2.5 text-[10px]">
-          <span className="border-b-2 border-white pb-1 font-display font-bold text-white">For You</span>
-          <span className="pb-1 font-display text-linkup-muted">Following</span>
-          <span className="pb-1 font-display text-[#EC4899]/80">Subscribed</span>
-        </div>
-        <div className="flex rounded-full bg-linkup-surface p-0.5 text-[8px]">
-          <span className="rounded-full bg-linkup-purple px-2 py-0.5 font-semibold text-white">Moments</span>
-          <span className="px-1.5 py-0.5 text-linkup-muted">Shorts</span>
-        </div>
-      </div>
-
-      {/* Flat divider-separated PostCards (post_card.dart) */}
-      <div className="divide-y divide-white/10">
-        <div className="px-3 py-2.5">
-          <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#E040FB] to-[#AB47BC] px-2 py-0.5 text-[7.5px] font-bold">
-            <Rocket size={8} /> Boosted post
+          <span className="relative shrink-0">
+            <Bell size={15} className="text-white/90" />
+            <span className="absolute -right-1 -top-1 flex h-3 min-w-[12px] items-center justify-center rounded-full bg-[#EC4899] px-0.5 text-[7px] font-bold">
+              3
+            </span>
           </span>
-          <div className="mb-1.5 flex items-center gap-2">
-            <div className="relative shrink-0">
-              <Avatar seed={3} size="h-7 w-7" />
-              <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-linkup-success ring-1 ring-[#0A0A1A]" />
+          <SquarePen size={15} className="shrink-0 text-white/90" />
+        </div>
+
+        {/* Tab row: Side-scrollable For You / Following / Subscribed + clickable Moments/Shorts pill */}
+        <div className="flex shrink-0 items-center gap-1.5 border-b border-white/10 px-3 pb-1.5">
+          <div className="relative min-w-0 flex-1">
+            <div className="flex items-center gap-3 overflow-x-auto whitespace-nowrap pr-4 text-[10px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {feedTabs.map((t) => {
+                const selected = feedTab === t;
+                const isSub = t === 'Subscribed';
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setFeedTab(t)}
+                    className={`shrink-0 whitespace-nowrap pb-1 font-display transition ${
+                      selected
+                        ? isSub
+                          ? 'border-b-2 border-[#EC4899] font-bold text-[#EC4899]'
+                          : 'border-b-2 border-white font-bold text-white'
+                        : isSub
+                          ? 'text-[#EC4899]/75 hover:text-[#EC4899]'
+                          : 'text-linkup-muted hover:text-white/80'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                );
+              })}
             </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1">
-                <span className="truncate text-[10px] font-semibold">Lucía</span>
-                <span className="rounded bg-linkup-orange px-1 text-[6.5px] font-bold text-white">VIP</span>
-                <img src="/assets/levels/gift/gift_lv_30-39.png" alt="" className="h-2.5" />
-              </div>
-              <p className="text-[8px] text-linkup-muted">🇪🇸 ES → 🇯🇵 JP · 2h</p>
-            </div>
-            <span className="rounded-full bg-linkup-purple/20 px-2 py-0.5 text-[8px] font-semibold text-linkup-purple-light">Follow</span>
-            <MoreHorizontal size={12} className="text-linkup-muted" />
+            {/* Right fade hint showing Subscribed is horizontally scrollable */}
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-5 bg-gradient-to-l from-[#0A0A1A] to-transparent" />
           </div>
-          <p className="mb-2 text-[9.5px] leading-snug text-white/90">
-            Finally ordered ramen in Japanese without switching to English! 🍜✨ <span className="text-linkup-cyan">#ramen</span>
-          </p>
-          <div className="h-24 rounded-xl bg-gradient-to-br from-linkup-orange via-linkup-magenta to-linkup-purple" />
-          <div className="mt-2 flex items-center justify-between text-[9px] text-linkup-muted">
-            <div className="flex items-center gap-3">
-              <span>❤️ 214</span>
-              <span>💬 38</span>
-              <span className="inline-flex items-center gap-0.5"><Repeat2 size={10} /> 12</span>
-              <span>🎁 12</span>
-            </div>
-            <Bookmark size={11} />
+
+          <div className="flex shrink-0 rounded-full bg-linkup-surface p-0.5 text-[8px]">
+            <button
+              type="button"
+              onClick={() => setMode('moments')}
+              className={`rounded-full px-2 py-0.5 transition ${
+                mode === 'moments' ? 'bg-linkup-purple font-semibold text-white' : 'text-linkup-muted hover:text-white'
+              }`}
+            >
+              Moments
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('shorts')}
+              className={`rounded-full px-2 py-0.5 transition ${
+                mode === 'shorts' ? 'bg-linkup-purple font-semibold text-white' : 'text-linkup-muted hover:text-white'
+              }`}
+            >
+              Shorts
+            </button>
           </div>
         </div>
 
-        <div className="px-3 py-2.5">
-          <div className="mb-1.5 flex items-center gap-2">
-            <Avatar seed={6} size="h-7 w-7" />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1">
-                <span className="truncate text-[10px] font-semibold">Dmitri</span>
-                <span className="rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1 text-[6.5px] font-bold italic">
-                  VIP-X
+        {/* Feed body: Moments (post_card.dart) OR Shorts (shorts_screen.dart + short_card.dart) */}
+        {mode === 'moments' ? (
+          <div className="flex-1 divide-y divide-white/10 overflow-hidden">
+            <div className="px-3 py-2.5">
+              <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#E040FB] to-[#AB47BC] px-2 py-0.5 text-[7.5px] font-bold">
+                <Rocket size={8} /> Boosted post
+              </span>
+              <div className="mb-1.5 flex items-center gap-2">
+                <div className="relative shrink-0">
+                  <Avatar seed={3} size="h-7 w-7" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-linkup-success ring-1 ring-[#0A0A1A]" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1">
+                    <span className="truncate text-[10px] font-semibold">Lucía</span>
+                    <span className="rounded bg-linkup-orange px-1 text-[6.5px] font-bold text-white">VIP</span>
+                    <img src="/assets/levels/gift/gift_lv_30-39.png" alt="" className="h-2.5" />
+                  </div>
+                  <p className="text-[8px] text-linkup-muted">🇪🇸 ES → 🇯🇵 JP · 2h</p>
+                </div>
+                <span className="rounded-full bg-linkup-purple/20 px-2 py-0.5 text-[8px] font-semibold text-linkup-purple-light">Follow</span>
+                <MoreHorizontal size={12} className="text-linkup-muted" />
+              </div>
+              <p className="mb-2 text-[9.5px] leading-snug text-white/90">
+                Finally ordered ramen in Japanese without switching to English! 🍜✨ <span className="text-linkup-cyan">#ramen</span>
+              </p>
+              <div className="h-24 rounded-xl bg-gradient-to-br from-linkup-orange via-linkup-magenta to-linkup-purple" />
+              <div className="mt-2 flex items-center justify-between text-[9px] text-linkup-muted">
+                <div className="flex items-center gap-3">
+                  <span>❤️ 214</span>
+                  <span>💬 38</span>
+                  <span className="inline-flex items-center gap-0.5"><Repeat2 size={10} /> 12</span>
+                  <span>🎁 12</span>
+                </div>
+                <Bookmark size={11} />
+              </div>
+            </div>
+
+            <div className="px-3 py-2.5">
+              <div className="mb-1.5 flex items-center gap-2">
+                <Avatar seed={6} size="h-7 w-7" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1">
+                    <span className="truncate text-[10px] font-semibold">Dmitri</span>
+                    <span className="rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1 text-[6.5px] font-bold italic">
+                      VIP-X
+                    </span>
+                    <span className="rounded-full bg-[#EC4899]/20 px-1.5 text-[7px] font-semibold text-[#EC4899]">
+                      Subscribers
+                    </span>
+                  </div>
+                  <p className="text-[8px] text-linkup-muted">🇷🇺 RU → 🇺🇸 EN · 5h</p>
+                </div>
+                <MoreHorizontal size={12} className="text-linkup-muted" />
+              </div>
+              <div className="flex h-14 flex-col items-center justify-center rounded-xl border border-linkup-gold/25 bg-linkup-surface text-[9px]">
+                <Lock size={13} className="mb-0.5 text-linkup-gold" />
+                Unlock exclusive post · 🪙 20
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* Interactive Vertical Shorts preview (shorts_screen.dart + short_card.dart) */
+          <div className="relative flex-1 overflow-hidden bg-black">
+            {/* Full-bleed vertical video canvas — tap to pause/play */}
+            <button
+              type="button"
+              onClick={() => setShortPaused((p) => !p)}
+              aria-label={shortPaused ? 'Play Short' : 'Pause Short'}
+              className="absolute inset-0 h-full w-full bg-gradient-to-b from-[#1E1B4B] via-[#581C87] to-[#0F172A] text-left"
+            >
+              {/* Atmospheric ambient glow */}
+              <span className="pointer-events-none absolute left-1/2 top-1/3 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linkup-magenta/35 blur-3xl" />
+              <span className="pointer-events-none absolute bottom-1/4 left-1/4 h-32 w-32 rounded-full bg-linkup-cyan/25 blur-3xl" />
+
+              {/* Center Play/Pause indicator */}
+              <span
+                className={`pointer-events-none absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition ${
+                  shortPaused ? 'scale-100 opacity-100' : 'scale-90 opacity-45'
+                }`}
+              >
+                {shortPaused ? <Play size={22} className="ml-0.5 fill-white" /> : <Pause size={18} className="fill-white" />}
+              </span>
+            </button>
+
+            {/* Top & bottom readability gradients */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/70 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 to-transparent" />
+
+            {/* Top-left creator profile + Clip/Location chips */}
+            <div className="absolute left-2.5 right-16 top-2.5">
+              <div className="flex items-center gap-1.5">
+                <div className="rounded-full bg-white p-[1.5px]">
+                  <Avatar seed={0} size="h-7 w-7" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1">
+                    <span className="truncate font-display text-[10.5px] font-bold text-white drop-shadow">Mika</span>
+                    <span className="shrink-0 rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1 text-[6px] font-bold italic">
+                      VIP-X
+                    </span>
+                    <img src="/assets/levels/gift/gift_lv_50-59.png" alt="" className="h-2.5 shrink-0" />
+                  </div>
+                  <p className="truncate text-[8px] text-white/75 drop-shadow">@mika.voice</p>
+                </div>
+              </div>
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-[#6366F1]/85 px-1.5 py-0.5 text-[7px] font-bold text-white">
+                  <Video size={8} /> Clip · Live
                 </span>
-                <span className="rounded-full bg-[#EC4899]/20 px-1.5 text-[7px] font-semibold text-[#EC4899]">
-                  Subscribers
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-black/55 px-1.5 py-0.5 text-[7px] font-semibold text-white">
+                  <MapPin size={8} className="text-[#38BDF8]" /> Tokyo, JP
                 </span>
               </div>
-              <p className="text-[8px] text-linkup-muted">🇷🇺 RU → 🇺🇸 EN · 5h</p>
             </div>
-            <MoreHorizontal size={12} className="text-linkup-muted" />
+
+            {/* Top-right prominent Follow button */}
+            <span className="absolute right-2.5 top-3 rounded-full bg-linkup-purple px-2.5 py-1 text-[8px] font-bold text-white shadow">
+              Follow
+            </span>
+
+            {/* Right action rail: Like, Comment, Repost, Gift, Share, Bookmark */}
+            <div className="absolute bottom-14 right-2 flex flex-col items-center gap-2 text-white">
+              <button
+                type="button"
+                onClick={() => setShortLiked((l) => !l)}
+                className="flex flex-col items-center gap-0.5"
+                aria-label="Like Short"
+              >
+                <Heart size={16} className={shortLiked ? 'fill-red-500 text-red-500' : 'text-white'} />
+                <span className="text-[7.5px] font-semibold drop-shadow">{shortLiked ? '1.4K' : '1.3K'}</span>
+              </button>
+              <span className="flex flex-col items-center gap-0.5">
+                <MessageCircle size={15} />
+                <span className="text-[7.5px] font-semibold drop-shadow">128</span>
+              </span>
+              <span className="flex flex-col items-center gap-0.5">
+                <Repeat2 size={15} />
+                <span className="text-[7.5px] font-semibold drop-shadow">42</span>
+              </span>
+              <span className="flex flex-col items-center gap-0.5">
+                <Gift size={15} className="text-[#FF6B9D]" />
+                <span className="text-[7.5px] font-semibold drop-shadow">64</span>
+              </span>
+              <span className="flex flex-col items-center gap-0.5">
+                <Send size={14} />
+                <span className="text-[7px] font-semibold drop-shadow">Share</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setShortBookmarked((b) => !b)}
+                className="flex flex-col items-center gap-0.5"
+                aria-label="Bookmark Short"
+              >
+                <Bookmark size={14} className={shortBookmarked ? 'fill-linkup-gold text-linkup-gold' : 'text-white'} />
+              </button>
+            </div>
+
+            {/* Bottom-left caption & remaining time badge */}
+            <div className="absolute bottom-3 left-2.5 right-14">
+              <p className="line-clamp-2 text-[9px] leading-snug text-white drop-shadow">
+                Late-night street ramen &amp; Japanese tongue twisters from tonight&apos;s live stream! 🍜🎙️{' '}
+                <span className="text-linkup-cyan">#tokyo #languageexchange</span>
+              </p>
+              <span className="mt-1 inline-block rounded-full bg-black/55 px-1.5 py-0.5 text-[7.5px] font-semibold tabular-nums text-white">
+                -0:18
+              </span>
+            </div>
+
+            {/* Bottom-right Create a Short button (_CreateShortButton) */}
+            <span
+              title="Create a Short"
+              className="absolute bottom-3 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-linkup-purple to-linkup-purple-light shadow-lg"
+            >
+              <Plus size={16} className="text-white" />
+            </span>
+
+            {/* Bottom edge progress bar */}
+            <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/25">
+              <div className="h-full w-2/5 bg-white" />
+            </div>
           </div>
-          <div className="flex h-14 flex-col items-center justify-center rounded-xl border border-linkup-gold/25 bg-linkup-surface text-[9px]">
-            <Lock size={13} className="mb-0.5 text-linkup-gold" />
-            Unlock exclusive post · 🪙 20
-          </div>
-        </div>
+        )}
       </div>
     </ScreenShell>
   );
