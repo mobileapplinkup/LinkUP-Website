@@ -39,7 +39,7 @@
 - 12 official LINK slots: Couple (1 slot), Bestie (5 slots), and Family (6 slots).
 - LINK invites are sent via DM using exclusive tier gifts (Couple: 1,000 / 3,000 / 9,000 tokens; Bestie & Family: 500 / 2,000 / 6,000 tokens) with Split 50/50 or Pay in Full options (auto-refunded if expired after 48 hours).
 - Unlimited daily LINK EXP earned together in Voice/Live rooms (1 base EXP per 10 minutes) and by gifting (1 base EXP per 10 tokens), leveling from Level 0 to Level 6 (0 to 200,000 XP) with Avatar Effects, Chat Bubbles, Entry Effects, Special Gifts, and up to 1.75x EXP boosts.
-- Host Fanclubs (unlocking at Room Level 5) with monthly/yearly membership, 5 Fan Levels (0 to 30,000 XP), fan XP tasks, and 6 fanclub perks (Fan Medal, Fan Exclusive Comment Bubble, exclusive gift rewards, Fan Entrance Effect, Priority Stage Access, and Exclusive Fan Badge).
+- Host Fanclubs (unlocking at Room Level 5) with monthly/yearly membership (50 / 500 LINK tokens), 5 Fan Levels (0 to 30,000 XP earned via room stay time, gifts to the host, and room tasks — level kept on lapse), and 3 fanclub perks (Exclusive gift rewards, Priority Stage Access, and Exclusive Fan Badge).
 
 ## Safety & Legal
 - 13+ global community with strict 18+ Veriff age verification for Matchmaking (Connect) and creator payouts, real-people-only Connect policy (no AI personas or bots), One Device One Account policy, Firebase App Check integrity, evidence-based moderation (mandatory screenshot/video proof), and law enforcement reporting for illegal conduct.

@@ -157,16 +157,16 @@ function FanclubShowcase() {
       </div>
       <div>
         <p className="mb-3 text-sm font-semibold">Fanclub perks</p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-3">
           {FANCLUB.perks.map((p) => (
-            <div key={p.name} className="flex flex-col items-center justify-center rounded-2xl bg-linkup-surface-light p-5 text-center transition hover:bg-white/10">
-              <span className="text-4xl">{p.emoji}</span>
-              <span className="mt-2 text-sm font-semibold">{p.name}</span>
+            <div key={p.name} className="flex flex-col items-center justify-center rounded-2xl bg-linkup-surface-light p-4 sm:p-5 text-center transition hover:bg-white/10">
+              <span className="text-3xl sm:text-4xl">{p.emoji}</span>
+              <span className="mt-2 text-xs sm:text-sm font-semibold">{p.name}</span>
             </div>
           ))}
         </div>
         <p className="mb-2 mt-6 text-sm font-semibold">Fan levels (1–5)</p>
-        <p className="mb-3 text-xs text-linkup-muted">Level up your Fan Tag badge with a host by completing room tasks and sending exclusive gifts.</p>
+        <p className="mb-3 text-xs text-linkup-muted">Earn Fan Level EXP from time in the host&apos;s rooms (1 EXP/min), gifts sent to the host (1 EXP/token), and room tasks. If your membership lapses, your Fan Tag hides until renewal, but your Fan Level is kept.</p>
         <div className="grid grid-cols-5 gap-2">
           {FANCLUB.levels.map((l) => (
             <div key={l.level} className="rounded-xl bg-linkup-surface-light p-2.5 text-center">

@@ -268,10 +268,7 @@ export const FANCLUB = {
     { level: 5, xp: 30000 },
   ],
   perks: [
-    { emoji: '💜', name: 'Fan Medal' },
-    { emoji: '💌', name: 'Fan Exclusive Comment Bubble' },
     { emoji: '👼', name: 'Exclusive gift rewards' },
-    { emoji: '🌊', name: 'Fan Entrance Effect' },
     { emoji: '🎤', name: 'Priority Stage Access' },
     { emoji: '🏅', name: 'Exclusive Fan Badge' },
   ],
