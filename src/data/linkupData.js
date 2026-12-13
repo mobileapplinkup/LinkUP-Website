@@ -87,13 +87,14 @@ export const APP_TABS = [
     id: 'messages',
     title: 'Messages & AI Translation',
     short: 'Messages',
-    blurb: 'Chat with anyone in any language. Messages translate right in the chat, and you control who can reach you.',
+    blurb: 'Chat with anyone in any language. Messages translate right in the chat, with collapsible Public & Private group chats and full control over who can reach you.',
     points: [
       'AI translation in your chats',
+      'Collapsible Public & Private Group Chats bar',
+      'Following Live feed & room invites in chat',
+      'Named Status & My Turn reply indicators',
       'Self-destructing messages (VIP)',
       'Block Unknown Chat: strangers send a gift first',
-      'Group chats and public groups',
-      'Room invites shared in chat',
     ],
   },
   {

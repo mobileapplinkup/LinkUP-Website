@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
-  BarChart2, Bell, Bookmark, Check, ChevronDown, ChevronRight, Flame, Gift, Heart, Lock, MapPin, MessageCircle,
-  Mic, Play, Plus, Radio, Rocket, Search, Settings, Share2, ShoppingBag, Sparkles, SquarePen, TrendingUp, Trophy,
-  User, UserPlus, Users, Zap, Eye,
+  AudioLines, Backpack, BarChart2, Bell, Bookmark, BookOpen, Check, ChevronDown, ChevronRight, Copy, Eye, Gift,
+  Heart, Lock, MapPin, MessageCircle, Mic, Minus, MoreHorizontal, Play, Plus, Radio, Repeat2, Rocket, Search,
+  Settings, Share2, Sparkles, SquarePen, Star, Trophy, User, UserPlus, Users, Video, X, Zap,
 } from 'lucide-react';
 import { APP_TABS, LANGUAGES, ROOM_TOPICS } from '../data/linkupData.js';
 import { Avatar, Phone, SectionHeader } from './ui.jsx';
@@ -18,8 +18,41 @@ function ScreenShell({ children }) {
   );
 }
 
+/** Compact circular NamedStatusPill mirroring lib/widgets/named_status_pill.dart */
+function NamedStatusDot({ type = 'online' }) {
+  if (type === 'studying') {
+    return (
+      <span
+        title="Studying"
+        className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-[#38BDF8]/60 bg-[#38BDF8]/20 text-[#38BDF8]"
+      >
+        <BookOpen size={7.5} />
+      </span>
+    );
+  }
+  if (type === 'socializing') {
+    return (
+      <span
+        title="Socializing"
+        className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-[#EC4899]/60 bg-[#EC4899]/20 text-[#EC4899]"
+      >
+        <Users size={7.5} />
+      </span>
+    );
+  }
+  return (
+    <span
+      title="Online"
+      className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-[#22C55E]/60 bg-[#22C55E]/20"
+    >
+      <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+    </span>
+  );
+}
+
 /** Mirrors voiceroom_list_screen.dart + room_card.dart */
 function RoomsScreen() {
+  const [roomTab, setRoomTab] = useState('Voice');
   const rooms = [
     {
       boosted: true,
@@ -27,92 +60,129 @@ function RoomsScreen() {
       tags: ['Language Exchange', 'Japan'],
       title: 'Tokyo ⇄ LA Language Café',
       host: 'Mika',
+      hostSeed: 0,
+      creator: true,
       n: 248,
-      seats: [0, 2, 4, 5],
-      grad: 'from-[#1A1A3E] to-[#1E3A5F]',
+      seats: [2, 4, 5],
     },
     {
       lang: 'KR',
       tags: ['Music', 'Lo-Fi'],
       title: 'Late Night Lo-Fi & Chill 🎧',
       host: 'Jiho',
+      hostSeed: 2,
+      entryFee: 50,
       n: 131,
-      seats: [2, 3, 6],
-      grad: 'from-[#1E1B4B] to-[#3730A3]',
+      seats: [3, 6],
     },
     {
       lang: 'ES',
       tags: ['Debate', 'Culture'],
       title: 'Debate Club: Travel vs Work',
       host: 'Lucía',
+      hostSeed: 3,
       n: 87,
-      seats: [3, 1, 7],
-      grad: 'from-[#312E81] to-[#6D28D9]',
+      seats: [1, 7],
     },
   ];
   return (
     <ScreenShell>
-      {/* Top bar: Voice | Live ... Trophy + Create Room Mic */}
+      {/* Top bar: Voice | Live | Goodie Bag ... Trophy + Create Room Mic */}
       <div className="flex items-center justify-between px-3 pb-1.5 pt-1">
-        <div className="flex items-center gap-3">
-          <span className="font-display text-sm font-bold text-white">Voice</span>
-          <span className="font-display text-sm text-linkup-muted">Live</span>
+        <div className="flex items-center gap-2.5">
+          {['Voice', 'Live', 'Goodie Bag'].map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setRoomTab(t)}
+              className={`font-display text-[12px] transition ${
+                roomTab === t ? 'font-bold text-white' : 'text-linkup-muted hover:text-white/80'
+              }`}
+            >
+              {t}
+            </button>
+          ))}
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-xl border border-linkup-gold/40 bg-white/[0.08]">
-            <Trophy size={13} className="text-linkup-gold" />
+          <span className="flex h-6 w-6 items-center justify-center rounded-xl border border-linkup-gold/40 bg-white/[0.08]">
+            <Trophy size={11} className="text-linkup-gold" />
           </span>
-          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-linkup-purple to-linkup-purple-light shadow shadow-linkup-purple/40">
-            <Mic size={13} className="text-white" />
+          <span className="flex h-6 w-6 items-center justify-center rounded-xl bg-gradient-to-br from-linkup-purple to-linkup-purple-light shadow shadow-linkup-purple/40">
+            <Mic size={11} className="text-white" />
           </span>
         </div>
       </div>
 
-      {/* Filter chips: All, English, Japanese, Creators, Friends */}
-      <div className="flex gap-1 overflow-hidden px-3 pb-2 text-[9.5px]">
-        {['All', 'English', 'Japanese', 'Creators', 'Friends'].map((f, i) => (
+      {/* Filter chips: All, Goodie Bag, English, Japanese, Creators, Friends */}
+      <div className="flex gap-1 overflow-hidden px-3 pb-2 text-[9px]">
+        {['All', 'Goodie Bag', 'English', 'Creators', 'Friends'].map((f, i) => (
           <span
             key={f}
-            className={`shrink-0 rounded-2xl px-2.5 py-1 ${i === 0 ? 'bg-linkup-surface font-semibold text-white' : 'text-linkup-muted'}`}
+            className={`shrink-0 rounded-2xl px-2 py-1 ${i === 0 ? 'bg-linkup-surface font-semibold text-white' : 'text-linkup-muted'}`}
           >
             {f}
           </span>
         ))}
       </div>
 
-      {/* Gradient RoomCards */}
+      {/* Unified purple-gradient RoomCards (room_card.dart) */}
       <div className="space-y-2 px-3">
         {rooms.map((r) => (
           <div key={r.title}>
             {r.boosted && (
-              <span className="mb-1 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#E040FB] to-[#AB47BC] px-2 py-0.5 text-[8px] font-bold">
+              <span className="mb-1 inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#E040FB] to-[#AB47BC] px-2 py-0.5 text-[7.5px] font-bold">
                 <Rocket size={8} /> Boosted
               </span>
             )}
-            <div className={`relative overflow-hidden rounded-xl bg-gradient-to-br ${r.grad} p-2.5`}>
-              {/* Top row: language badge + #hashtag pills */}
-              <div className="flex flex-wrap items-center gap-1">
-                <span className="rounded bg-black/35 px-1.5 py-0.5 text-[8px] font-bold tracking-wide">{r.lang}</span>
+            <div className="relative overflow-hidden rounded-xl border border-[#C4B5FD]/35 bg-gradient-to-br from-[#4C3582] to-[#6B4BB5] px-2.5 py-2">
+              <AudioLines
+                size={46}
+                className="pointer-events-none absolute -bottom-2 -right-2 text-white/[0.06]"
+              />
+              {/* Top row: language badge + #hashtag pills + optional Pay-to-Enter */}
+              <div className="flex items-center gap-1">
+                <span className="rounded bg-black/35 px-1.5 py-0.5 text-[7.5px] font-bold tracking-wide">{r.lang}</span>
                 {r.tags.map((tag) => (
-                  <span key={tag} className="inline-flex items-center gap-1 rounded bg-black/30 px-1.5 py-0.5 text-[8px] font-semibold text-[#818CF8]">
-                    <span className="flex h-2.5 w-2.5 items-center justify-center rounded-full bg-[#6366F1] text-[7px] font-bold text-white">#</span>
+                  <span key={tag} className="inline-flex items-center gap-1 rounded bg-black/30 px-1.5 py-0.5 text-[7.5px] font-semibold text-[#818CF8]">
+                    <span className="flex h-2.5 w-2.5 items-center justify-center rounded-full bg-[#6366F1] text-[6.5px] font-bold text-white">#</span>
                     {tag}
                   </span>
                 ))}
+                {r.entryFee && (
+                  <span className="ml-auto inline-flex items-center gap-0.5 rounded bg-gradient-to-r from-[#FF9800] to-[#FF5722] px-1.5 py-0.5 text-[7.5px] font-bold text-white">
+                    🪙 {r.entryFee}
+                  </span>
+                )}
               </div>
-              {/* Room title */}
-              <p className="mt-1.5 truncate font-display text-[11px] font-bold">{r.title}</p>
-              {/* Bottom row: host + participants + listener count */}
-              <div className="mt-2 flex items-center justify-between">
-                <div className="flex items-center -space-x-1.5">
-                  {r.seats.map((s) => (
-                    <Avatar key={s} seed={s} size="h-5 w-5" ring="ring-1 ring-[#0A0A1A]" />
-                  ))}
-                  <span className="pl-2.5 text-[8.5px] text-white/75">{r.host}</span>
+              {/* Middle row: equalizer icon + room title */}
+              <div className="mt-1.5 flex items-center gap-1">
+                <AudioLines size={11} className="shrink-0 text-[#93C5FD]" />
+                <p className="truncate font-display text-[11px] font-bold leading-tight">{r.title}</p>
+              </div>
+              {/* Bottom row: host avatar + name/Creator pill | spaced guest avatars + listener pill */}
+              <div className="mt-2 flex items-center justify-between gap-1.5">
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <div className="relative shrink-0">
+                    <Avatar seed={r.hostSeed} size="h-6 w-6" />
+                    <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-linkup-success ring-1 ring-[#4C3582]" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-[8.5px] font-medium text-white/90 leading-tight">{r.host}</p>
+                    {r.creator && (
+                      <span className="mt-0.5 inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-[#EC4899] to-[#F43F5E] px-1.5 py-[1px] text-[6.5px] font-bold text-white">
+                        <Star size={6.5} className="fill-white" /> Creator
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <span className="flex items-center gap-0.5 rounded-full bg-black/30 px-1.5 py-0.5 text-[8.5px] text-linkup-cyan">
-                  <Users size={8} /> {r.n}
-                </span>
+                <div className="flex shrink-0 items-center gap-1">
+                  {r.seats.map((s) => (
+                    <Avatar key={s} seed={s} size="h-5 w-5" />
+                  ))}
+                  <span className="flex h-5 min-w-[22px] items-center justify-center rounded-full bg-black/35 px-1.5 font-display text-[8.5px] font-bold text-white">
+                    {r.n}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -122,28 +192,28 @@ function RoomsScreen() {
   );
 }
 
-/** Mirrors connect_screen.dart + date_card_widget.dart */
+/** Mirrors connect_screen.dart + date_card_widget.dart + bio_preview_widget.dart */
 function ConnectScreen() {
   return (
     <ScreenShell>
       {/* Top filter bar: Location ▾ | All Male Female | 🚀 Profile Boost */}
-      <div className="flex items-center gap-1.5 overflow-hidden px-3 pb-2 pt-1 text-[9px]">
+      <div className="flex items-center gap-1 overflow-hidden px-3 pb-2 pt-1 text-[8.5px]">
         <span className="inline-flex shrink-0 items-center gap-0.5 rounded-2xl border border-linkup-surface bg-linkup-surface-light px-2 py-1 text-white">
-          Location <ChevronDown size={10} />
+          Location <ChevronDown size={9} />
         </span>
         <span className="h-3.5 w-px shrink-0 bg-linkup-surface-light" />
         <span className="shrink-0 rounded-2xl bg-linkup-purple px-2 py-1 font-bold text-white">All</span>
-        <span className="shrink-0 rounded-2xl bg-linkup-surface-light px-2 py-1 text-white/70">Male</span>
-        <span className="shrink-0 rounded-2xl bg-linkup-surface-light px-2 py-1 text-white/70">Female</span>
+        <span className="shrink-0 rounded-2xl bg-linkup-surface-light px-1.5 py-1 text-white/70">Male</span>
+        <span className="shrink-0 rounded-2xl bg-linkup-surface-light px-1.5 py-1 text-white/70">Female</span>
         <span className="inline-flex shrink-0 items-center gap-0.5 rounded-2xl bg-gradient-to-r from-linkup-purple to-linkup-purple-light px-2 py-1 font-semibold text-white">
           🚀 Boost
         </span>
       </div>
 
       {/* Rounded DateCardWidget */}
-      <div className="mx-3 flex h-[412px] flex-col overflow-hidden rounded-3xl bg-linkup-surface shadow-lg">
-        {/* Top 60% Photo area */}
-        <div className="relative flex-[6] bg-gradient-to-br from-[#1E90FF] via-[#7C3AED] to-[#FF3CAC]">
+      <div className="mx-3 flex h-[418px] flex-col overflow-hidden rounded-3xl bg-linkup-surface shadow-lg">
+        {/* Top 58% Photo area */}
+        <div className="relative flex-[58] bg-gradient-to-br from-[#1E90FF] via-[#7C3AED] to-[#FF3CAC]">
           {/* Photo indicator pills */}
           <div className="absolute inset-x-0 top-2.5 flex justify-center gap-1">
             <span className="h-1.5 w-5 rounded-full bg-white" />
@@ -154,51 +224,66 @@ function ConnectScreen() {
           <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-md bg-linkup-blue text-white">
             <Check size={11} strokeWidth={3} />
           </span>
-          {/* Center avatar silhouette */}
+          {/* Center avatar */}
           <div className="flex h-full items-center justify-center pb-8">
             <Avatar seed={5} size="h-20 w-20" ring="ring-4 ring-white/25" />
           </div>
           {/* Gradient fade into card surface */}
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-linkup-surface via-linkup-surface/80 to-transparent" />
-          {/* Floating Pass & Heart action buttons */}
+          {/* Floating Pass (red border/X) & Heart action buttons */}
           <div className="absolute inset-x-0 bottom-2.5 flex justify-center gap-5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-linkup-surface-light text-sm font-bold text-white/80 shadow">
-              ✕
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-linkup-error/50 bg-linkup-surface-light text-linkup-error shadow">
+              <X size={18} strokeWidth={2.5} />
             </span>
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-linkup-magenta to-linkup-orange shadow-lg shadow-linkup-magenta/40">
-              <Heart size={16} className="fill-white text-white" />
+              <Heart size={17} className="fill-white text-white" />
             </span>
           </div>
         </div>
 
-        {/* Bottom 40% Bio preview area */}
-        <div className="flex-[4] space-y-1.5 px-3 pb-3 pt-1">
-          <div className="flex items-baseline justify-between">
-            <p className="font-display text-sm font-bold">Sana, 24 <span className="text-[10px] font-normal text-linkup-success">● Online</span></p>
-            <span className="text-[9px] text-linkup-muted">🇯🇵 Osaka · 3 km</span>
+        {/* Bottom 42% BioPreviewWidget */}
+        <div className="flex flex-[42] flex-col justify-between px-3 pb-3 pt-1">
+          <div>
+            <div className="flex items-center justify-between gap-1">
+              <div className="flex items-center gap-1">
+                <span className="font-display text-sm font-bold">Sana</span>
+                <span className="text-xs text-white/90">24</span>
+                <span className="text-[10px] text-linkup-muted">♀</span>
+                <span className="rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1.5 py-[1px] text-[7px] font-bold italic">
+                  VIP-X
+                </span>
+              </div>
+              <span className="flex items-center gap-1 text-[8.5px] text-linkup-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-linkup-success" /> Active now
+              </span>
+            </div>
+            <p className="text-[9.5px] font-medium text-linkup-blue">@sana.design</p>
+            <div className="mt-1.5 flex items-center justify-between text-[8.5px]">
+              <span>🇯🇵 Native · 🇺🇸 English</span>
+              <span className="flex gap-0.5">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <span key={n} className={`h-1 w-2.5 rounded-full ${n <= 3 ? 'bg-linkup-cyan' : 'bg-white/15'}`} />
+                ))}
+              </span>
+            </div>
+            <p className="mt-1.5 text-[9.5px] text-white/90">🌍 Japan</p>
           </div>
-          <p className="text-[9px] text-white/75">INFP · ♓ Pisces · Product Designer</p>
-          <div className="flex items-center justify-between text-[9px]">
-            <span>🇯🇵 Native · 🇺🇸 English</span>
-            <span className="flex gap-0.5">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <span key={n} className={`h-1 w-2.5 rounded-full ${n <= 3 ? 'bg-linkup-cyan' : 'bg-white/15'}`} />
-              ))}
+
+          <div className="mt-1.5 flex items-end justify-between gap-2">
+            <p className="line-clamp-2 flex-1 text-[8.5px] leading-snug text-linkup-muted">
+              Product designer in Osaka looking for language partners, travel stories &amp; genuine connections.
+            </p>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-linkup-purple text-white shadow">
+              <Plus size={14} />
             </span>
           </div>
-          <div className="flex flex-wrap gap-1 pt-0.5">
-            {['Travel', 'Anime', 'Coffee', 'Language Exchange'].map((t) => (
-              <span key={t} className="rounded-full bg-linkup-surface-light px-2 py-0.5 text-[8.5px] text-white/80">{t}</span>
-            ))}
-          </div>
-          <p className="text-[8.5px] text-linkup-muted">Looking for: Friendship · Long-term</p>
         </div>
       </div>
     </ScreenShell>
   );
 }
 
-/** Mirrors moments_screen.dart */
+/** Mirrors moments_screen.dart + post_card.dart */
 function MomentsScreen() {
   return (
     <ScreenShell>
@@ -221,52 +306,75 @@ function MomentsScreen() {
         <SquarePen size={15} className="shrink-0 text-white/90" />
       </div>
 
-      {/* Tab row: For You / Following + Moments/Shorts pill */}
-      <div className="flex items-center justify-between border-b border-white/5 px-3 pb-1.5">
-        <div className="flex gap-3 text-[11px]">
+      {/* Tab row: For You / Following / Subscribed + Moments/Shorts pill */}
+      <div className="flex items-center justify-between border-b border-white/10 px-3 pb-1.5">
+        <div className="flex gap-2.5 text-[10px]">
           <span className="border-b-2 border-white pb-1 font-display font-bold text-white">For You</span>
           <span className="pb-1 font-display text-linkup-muted">Following</span>
+          <span className="pb-1 font-display text-[#EC4899]/80">Subscribed</span>
         </div>
-        <div className="flex rounded-full bg-linkup-surface p-0.5 text-[8.5px]">
+        <div className="flex rounded-full bg-linkup-surface p-0.5 text-[8px]">
           <span className="rounded-full bg-linkup-purple px-2 py-0.5 font-semibold text-white">Moments</span>
-          <span className="px-2 py-0.5 text-linkup-muted">Shorts</span>
+          <span className="px-1.5 py-0.5 text-linkup-muted">Shorts</span>
         </div>
       </div>
 
-      {/* Feed cards */}
-      <div className="space-y-2.5 px-3 pt-2.5">
-        <div className="rounded-2xl bg-linkup-surface p-2.5">
+      {/* Flat divider-separated PostCards (post_card.dart) */}
+      <div className="divide-y divide-white/10">
+        <div className="px-3 py-2.5">
+          <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#E040FB] to-[#AB47BC] px-2 py-0.5 text-[7.5px] font-bold">
+            <Rocket size={8} /> Boosted post
+          </span>
           <div className="mb-1.5 flex items-center gap-2">
-            <Avatar seed={3} size="h-7 w-7" />
+            <div className="relative shrink-0">
+              <Avatar seed={3} size="h-7 w-7" />
+              <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-linkup-success ring-1 ring-[#0A0A1A]" />
+            </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold">Lucía 🇪🇸</p>
-              <p className="text-[8px] text-linkup-muted">2h · EN → JP · #ramen</p>
+              <div className="flex items-center gap-1">
+                <span className="truncate text-[10px] font-semibold">Lucía</span>
+                <span className="rounded bg-linkup-orange px-1 text-[6.5px] font-bold text-white">VIP</span>
+                <img src="/assets/levels/gift/gift_lv_30-39.png" alt="" className="h-2.5" />
+              </div>
+              <p className="text-[8px] text-linkup-muted">🇪🇸 ES → 🇯🇵 JP · 2h</p>
             </div>
             <span className="rounded-full bg-linkup-purple/20 px-2 py-0.5 text-[8px] font-semibold text-linkup-purple-light">Follow</span>
+            <MoreHorizontal size={12} className="text-linkup-muted" />
           </div>
           <p className="mb-2 text-[9.5px] leading-snug text-white/90">
-            Finally ordered ramen in Japanese without switching to English! 🍜✨
+            Finally ordered ramen in Japanese without switching to English! 🍜✨ <span className="text-linkup-cyan">#ramen</span>
           </p>
           <div className="h-24 rounded-xl bg-gradient-to-br from-linkup-orange via-linkup-magenta to-linkup-purple" />
           <div className="mt-2 flex items-center justify-between text-[9px] text-linkup-muted">
-            <div className="flex gap-3">
+            <div className="flex items-center gap-3">
               <span>❤️ 214</span>
               <span>💬 38</span>
+              <span className="inline-flex items-center gap-0.5"><Repeat2 size={10} /> 12</span>
               <span>🎁 12</span>
             </div>
             <Bookmark size={11} />
           </div>
         </div>
 
-        <div className="rounded-2xl bg-linkup-surface p-2.5">
+        <div className="px-3 py-2.5">
           <div className="mb-1.5 flex items-center gap-2">
             <Avatar seed={6} size="h-7 w-7" />
-            <p className="text-[10px] font-semibold">
-              Dmitri 🇷🇺 <span className="ml-1 rounded bg-linkup-gold px-1 text-[7.5px] font-bold text-black">VIP</span>
-            </p>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1">
+                <span className="truncate text-[10px] font-semibold">Dmitri</span>
+                <span className="rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1 text-[6.5px] font-bold italic">
+                  VIP-X
+                </span>
+                <span className="rounded-full bg-[#EC4899]/20 px-1.5 text-[7px] font-semibold text-[#EC4899]">
+                  Subscribers
+                </span>
+              </div>
+              <p className="text-[8px] text-linkup-muted">🇷🇺 RU → 🇺🇸 EN · 5h</p>
+            </div>
+            <MoreHorizontal size={12} className="text-linkup-muted" />
           </div>
-          <div className="flex h-16 flex-col items-center justify-center rounded-xl bg-white/5 text-[9.5px]">
-            <Lock size={14} className="mb-0.5 text-linkup-gold" />
+          <div className="flex h-14 flex-col items-center justify-center rounded-xl border border-linkup-gold/25 bg-linkup-surface text-[9px]">
+            <Lock size={13} className="mb-0.5 text-linkup-gold" />
             Unlock exclusive post · 🪙 20
           </div>
         </div>
@@ -275,71 +383,250 @@ function MomentsScreen() {
   );
 }
 
-/** Mirrors messages_screen.dart */
+/** Mirrors messages_screen.dart + following_live_tile.dart + conversation_tile.dart */
 function MessagesScreen() {
-  const convos = [
-    { seed: 2, name: 'Jiho 🇰🇷', msg: '내일 같이 영어 연습할래요?', time: '2m', unread: 2, online: true },
-    { seed: 0, name: 'Mika 🇯🇵', msg: '🎙️ Invited you to Tokyo ⇄ LA Café', time: '14m', unread: 1, online: true },
-    { seed: 3, name: 'Lucía 🇪🇸', msg: '🎁 Sent you a Rose', time: '1h', unread: 0 },
-    { seed: 5, name: 'Japanese Study Group', msg: 'Sana: Anyone free at 8pm?', time: '3h', unread: 5, group: true },
-    { seed: 4, name: 'Ravi 🇮🇳', msg: 'Thanks for the practice session!', time: '1d', unread: 0 },
+  const [groupsExpanded, setGroupsExpanded] = useState(true);
+  const [showPublicGroups, setShowPublicGroups] = useState(true);
+
+  const publicGroups = [
+    { name: 'JP Study Club', msg: 'Sana: Practice at 8?', unread: 5, seeds: [5, 0], extra: 14 },
+    { name: 'Global Music', msg: 'Jiho: Dropping lo-fi', unread: 2, seeds: [2, 3], extra: 9 },
   ];
+  const privateGroups = [
+    { name: 'Tokyo Trip Squad', msg: 'Mika: Flight booked!', unread: 3, seeds: [0, 4], extra: 4 },
+    { name: 'Host Mods', msg: 'Alex: Room ready', unread: 0, seeds: [1, 6], extra: 2 },
+  ];
+  const activeGroups = showPublicGroups ? publicGroups : privateGroups;
+
+  const convos = [
+    {
+      seed: 0,
+      name: 'Mika',
+      gradientName: true,
+      vip: 'VIP-X',
+      giftBadge: 'gift_lv_50-59.png',
+      status: 'studying',
+      time: '12/12 20:14',
+      msg: '🎙️ Invited you to Tokyo ⇄ LA Café',
+      unread: 1,
+      myTurn: true,
+      pinned: true,
+      online: true,
+      inRoom: true,
+    },
+    {
+      seed: 2,
+      name: 'Jiho',
+      vip: 'VIP',
+      giftBadge: 'gift_lv_20-29.png',
+      status: 'online',
+      time: '12/12 20:10',
+      msg: '내일 같이 영어 연습할래요?',
+      unread: 2,
+      myTurn: true,
+      online: true,
+    },
+    {
+      seed: 3,
+      name: 'Lucía',
+      status: 'socializing',
+      time: '12/12 19:45',
+      msg: '🎁 Sent you a Rose',
+      unread: 0,
+    },
+    {
+      seed: 4,
+      name: 'Ravi',
+      status: 'online',
+      time: '12/12 18:20',
+      msg: 'Thanks for the practice session!',
+      unread: 0,
+      online: true,
+    },
+    {
+      seed: 5,
+      name: 'Sana',
+      vip: 'VIP-X',
+      status: 'studying',
+      time: '12/12 17:05',
+      msg: 'See you in the study room!',
+      unread: 0,
+      online: true,
+    },
+  ];
+
+  const visibleConvos = groupsExpanded ? convos.slice(0, 4) : convos;
+
   return (
     <ScreenShell>
       <div className="relative flex h-full flex-col">
         {/* Search bar + purple + New DM button */}
-        <div className="flex items-center gap-2 px-3 pb-2 pt-1">
-          <div className="flex h-8 flex-1 items-center gap-1.5 rounded-full bg-linkup-surface px-3 text-[10px] text-linkup-muted">
-            <Search size={12} /> Search
+        <div className="flex items-center gap-1.5 px-3 pb-1.5 pt-1">
+          <div className="flex h-7 flex-1 items-center gap-1.5 rounded-full bg-linkup-surface px-2.5 text-[9.5px] text-linkup-muted">
+            <Search size={11} /> Search
           </div>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-linkup-purple text-white shadow">
-            <Plus size={15} />
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-linkup-purple text-white shadow">
+            <Plus size={14} />
           </span>
         </div>
 
-        {/* Filter chips: All, Online, Unread, My turn (selected = orange text + purple tint) */}
-        <div className="flex gap-1 px-3 pb-2 text-[9.5px]">
+        {/* Compact bordered filter chips: All, Online, Unread, My turn */}
+        <div className="flex gap-1 px-3 pb-1.5 text-[8.5px]">
           {['All', 'Online', 'Unread', 'My turn'].map((f, i) => (
             <span
               key={f}
-              className={`rounded-2xl px-2.5 py-1 ${i === 0 ? 'bg-linkup-purple/15 font-semibold text-linkup-orange' : 'text-linkup-muted'}`}
+              className={`rounded-xl border px-2 py-0.5 ${
+                i === 0
+                  ? 'border-linkup-purple/60 bg-linkup-purple/20 font-semibold text-linkup-orange'
+                  : 'border-white/10 bg-white/[0.04] text-linkup-muted'
+              }`}
             >
               {f}
             </span>
           ))}
         </div>
 
-        {/* Pinned Following Live tile */}
-        <div className="mx-3 mb-1.5 flex items-center gap-2 rounded-xl bg-gradient-to-r from-linkup-magenta/20 to-linkup-purple/20 px-2.5 py-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-linkup-magenta to-linkup-orange">
-            <Radio size={12} className="text-white" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold">Following Live</p>
-            <p className="truncate text-[8.5px] text-white/70">Mika &amp; 2 others are live now</p>
+        {/* Collapsible Groups section (messages_screen.dart _buildGroupChatsSection) */}
+        <div className="border-b border-white/[0.06] pb-1.5 pt-0.5">
+          <div className="flex items-center px-3 pb-1.5">
+            <button
+              type="button"
+              onClick={() => setGroupsExpanded((e) => !e)}
+              aria-label={groupsExpanded ? 'Collapse Groups' : 'Expand Groups'}
+              className="flex h-5 w-5 items-center justify-center rounded-md border border-linkup-purple/50 bg-linkup-purple/20 text-white transition hover:bg-linkup-purple/35"
+            >
+              {groupsExpanded ? <Minus size={11} /> : <Plus size={11} />}
+            </button>
+            <span className="ml-2 font-display text-[11px] font-bold text-white">Groups</span>
+            <div className="ml-auto flex rounded-full border border-white/10 bg-[#1A1A3E] p-0.5 text-[8px]">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPublicGroups(true);
+                  setGroupsExpanded(true);
+                }}
+                className={`rounded-full px-2 py-0.5 transition ${
+                  showPublicGroups ? 'bg-linkup-purple font-bold text-white' : 'text-white/55 hover:text-white'
+                }`}
+              >
+                Public
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPublicGroups(false);
+                  setGroupsExpanded(true);
+                }}
+                className={`rounded-full px-2 py-0.5 transition ${
+                  !showPublicGroups ? 'bg-linkup-purple font-bold text-white' : 'text-white/55 hover:text-white'
+                }`}
+              >
+                Private
+              </button>
+            </div>
           </div>
-          <ChevronRight size={12} className="text-white/60" />
+
+          {groupsExpanded && (
+            <div className="grid grid-cols-2 gap-1.5 px-3">
+              {activeGroups.map((g) => {
+                const accentBg = showPublicGroups ? 'bg-[#10B981]' : 'bg-linkup-purple';
+                const cardStyle = showPublicGroups
+                  ? 'border-[#10B981]/60 bg-gradient-to-br from-[#11352B] to-[#102424]'
+                  : 'border-linkup-purple/60 bg-gradient-to-br from-[#2B1B54] to-[#1A163A]';
+                return (
+                  <div key={g.name} className={`rounded-xl border px-2 py-1.5 ${cardStyle}`}>
+                    <div className="flex items-center gap-1">
+                      <div className="flex shrink-0 items-center -space-x-1.5">
+                        {g.seeds.map((s) => (
+                          <Avatar key={s} seed={s} size="h-4 w-4" ring="ring-1 ring-[#121228]" />
+                        ))}
+                        <span className={`flex h-4 w-4 items-center justify-center rounded-full text-[6.5px] font-extrabold text-white ring-1 ring-[#121228] ${accentBg}`}>
+                          +{g.extra}
+                        </span>
+                      </div>
+                      <p className="min-w-0 flex-1 truncate font-display text-[9px] font-bold text-white">{g.name}</p>
+                      {g.unread > 0 && (
+                        <span className={`shrink-0 rounded-full px-1 text-[7px] font-bold text-white ${accentBg}`}>
+                          {g.unread}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 truncate text-[8px] text-white/60">{g.msg}</p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        {/* Conversation tiles */}
-        <div className="flex-1 divide-y divide-white/[0.05] px-3">
-          {convos.map((c) => (
-            <div key={c.name} className="flex items-center gap-2.5 py-2">
-              <div className="relative">
-                <Avatar seed={c.seed} size="h-9 w-9" />
+        {/* Pinned Following Live tile (following_live_tile.dart) */}
+        <div className="flex items-center gap-2 border-b border-white/[0.06] bg-linkup-purple/10 px-3 py-1.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#EF4444] to-linkup-purple">
+            <Radio size={14} className="text-white" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-[10px] font-semibold leading-tight">Following Live</p>
+            <p className="mt-0.5 truncate text-[8.5px] font-medium text-white/90">Mika • Tokyo ⇄ LA Café (Join)</p>
+          </div>
+          <div className="flex shrink-0 flex-col items-end gap-0.5">
+            <span className="text-[7.5px] text-linkup-muted">20:12</span>
+            <span className="flex h-3.5 min-w-[14px] items-center justify-center rounded-full bg-[#EF4444] px-1 text-[7.5px] font-bold text-white">
+              3
+            </span>
+          </div>
+        </div>
+
+        {/* 3-Tier DM ConversationTiles (conversation_tile.dart) */}
+        <div className="flex-1 divide-y divide-white/[0.06] overflow-hidden">
+          {visibleConvos.map((c) => (
+            <div
+              key={c.name}
+              className={`flex items-center gap-2 px-3 py-1.5 ${c.pinned ? 'bg-linkup-purple/10' : ''}`}
+            >
+              <div className="relative shrink-0">
+                <Avatar
+                  seed={c.seed}
+                  size="h-8 w-8"
+                  ring={c.inRoom ? 'ring-2 ring-linkup-cyan ring-offset-1 ring-offset-[#0A0A1A]' : ''}
+                />
                 {c.online && (
-                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-linkup-success ring-2 ring-[#0A0A1A]" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-linkup-success ring-2 ring-[#0A0A1A]" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-1">
-                  <p className="truncate text-[10.5px] font-semibold">{c.name}</p>
-                  <span className="shrink-0 text-[8.5px] text-linkup-muted">{c.time}</span>
+                {/* Tier 1 (Top Right): Named status icon + timestamp */}
+                <div className="flex items-center justify-end gap-1">
+                  {c.status && <NamedStatusDot type={c.status} />}
+                  <span className="text-[7.5px] text-linkup-muted">{c.time}</span>
                 </div>
-                <div className="mt-0.5 flex items-center justify-between gap-1">
-                  <p className="truncate text-[9px] text-linkup-muted">{c.msg}</p>
+                {/* Tier 2 (Middle): Name + VIP + Gift Level badges */}
+                <div className="flex items-center gap-1">
+                  <span className={`truncate text-[10px] font-semibold leading-tight ${c.gradientName ? 'brand-text font-bold' : 'text-white'}`}>
+                    {c.name}
+                  </span>
+                  {c.vip && (
+                    <span
+                      className={`shrink-0 rounded px-1 py-[0.5px] text-[6.5px] font-bold ${
+                        c.vip === 'VIP-X'
+                          ? 'bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange italic text-white'
+                          : 'bg-linkup-orange text-white'
+                      }`}
+                    >
+                      {c.vip}
+                    </span>
+                  )}
+                  {c.giftBadge && <img src={`/assets/levels/gift/${c.giftBadge}`} alt="" className="h-2.5 shrink-0" />}
+                </div>
+                {/* Tier 3 (Bottom): Preview + My Turn pill + purple unread circle */}
+                <div className="mt-0.5 flex items-center gap-1">
+                  <p className="min-w-0 flex-1 truncate text-[8.5px] text-linkup-muted">{c.msg}</p>
+                  {c.myTurn && (
+                    <span className="shrink-0 rounded-md bg-linkup-success/15 px-1.5 py-[1px] text-[7px] font-semibold text-linkup-success">
+                      My Turn
+                    </span>
+                  )}
                   {c.unread > 0 && (
-                    <span className="flex h-4 min-w-[16px] shrink-0 items-center justify-center rounded-full bg-linkup-error px-1 text-[8px] font-bold text-white">
+                    <span className="flex h-3.5 min-w-[14px] shrink-0 items-center justify-center rounded-full bg-linkup-purple px-1 text-[7.5px] font-bold text-white">
                       {c.unread}
                     </span>
                   )}
@@ -350,108 +637,133 @@ function MessagesScreen() {
         </div>
 
         {/* Floating Create Group FAB */}
-        <span className="absolute bottom-2 right-3 flex h-9 w-9 items-center justify-center rounded-2xl bg-linkup-purple shadow-lg shadow-linkup-purple/40">
-          <UserPlus size={15} className="text-white" />
+        <span className="absolute bottom-2 right-3 flex h-8 w-8 items-center justify-center rounded-2xl bg-linkup-purple shadow-lg shadow-linkup-purple/40">
+          <UserPlus size={14} className="text-white" />
         </span>
       </div>
     </ScreenShell>
   );
 }
 
-/** Mirrors profile_screen.dart */
+/** Mirrors profile_screen.dart + BookmarksCard + EngagementCard + Saved Streams */
 function ProfileScreen() {
   return (
     <ScreenShell>
-      <div className="space-y-2.5 px-3 pt-1">
-        {/* Top bar: Tokens | Diamond ... Share | Settings */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <span className="rounded-full bg-linkup-surface px-2 py-0.5 text-[9px] font-semibold text-linkup-gold">
-              🪙 1,450
+      <div className="space-y-2 px-3 pt-1">
+        {/* Top bar: LT Token pill | Diamond pill | Backpack ··· Share | Settings */}
+        <div className="flex items-center gap-1">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#444444] bg-[#2A2A2A] py-0.5 pl-1 pr-2 text-[9px] font-bold text-white">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-[#FF8C42] to-[#FFAA00] font-display text-[6px] font-black text-white">
+              LT
             </span>
-            <span className="rounded-full bg-linkup-surface px-2 py-0.5 text-[9px] font-semibold text-linkup-diamond">
-              💎 620
+            1,450
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#444444] bg-[#2A2A2A] py-0.5 pl-1 pr-2 text-[9px] font-bold text-white">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-[#60A5FA] to-[#818CF8] text-[8px]">
+              💎
             </span>
-          </div>
-          <div className="flex items-center gap-2 text-white/80">
-            <Share2 size={13} />
-            <Settings size={13} />
-          </div>
+            620
+          </span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#444444] bg-[#2A2A2A] text-white">
+            <Backpack size={11} />
+          </span>
+          <span className="ml-auto flex h-6 w-6 items-center justify-center rounded-full border border-[#444444] bg-[#2A2A2A] text-white">
+            <Share2 size={11} />
+          </span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#444444] bg-[#2A2A2A] text-white">
+            <Settings size={11} />
+          </span>
         </div>
 
-        {/* Profile header: Avatar + Name/Badges + Chevron */}
-        <div className="flex items-center gap-2.5 rounded-2xl bg-linkup-surface p-2.5">
+        {/* Profile header directly on dark canvas (_ProfileHeader) */}
+        <div className="flex items-center gap-2.5 py-0.5">
           <div className="relative h-12 w-12 shrink-0">
-            <div className="brand-gradient absolute inset-0 rounded-full p-[2px]">
-              <div className="flex h-full w-full items-center justify-center rounded-full bg-linkup-bg">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#00BCD4] via-[#2196F3] to-[#18FFFF] p-[2px] shadow-[0_0_12px_rgba(0,188,212,0.45)]">
+              <div className="flex h-full w-full items-center justify-center rounded-full bg-[#0A0A1A]">
                 <Avatar seed={0} size="h-10 w-10" />
               </div>
             </div>
+            <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-linkup-success ring-2 ring-[#0A0A1A]" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-display text-xs font-bold">Mika 🇯🇵</p>
-            <p className="text-[9px] text-linkup-muted">@mika.voice · 1.2k followers</p>
-            <div className="mt-1 flex items-center gap-1">
-              <img src="/assets/levels/gift/gift_lv_50-59.png" alt="Gift level 52" className="h-3.5" />
-              <img src="/assets/levels/room/room_lv_12.png" alt="Room level 12" className="h-3.5" />
-              <span className="rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1.5 text-[7.5px] font-bold">
+            <div className="flex items-center gap-1">
+              <span className="brand-text truncate font-display text-xs font-extrabold">Mika</span>
+              <NamedStatusDot type="studying" />
+              <span className="shrink-0 rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1.5 py-[0.5px] text-[6.5px] font-bold italic">
                 VIP-X
               </span>
+              <img src="/assets/levels/gift/gift_lv_50-59.png" alt="Gift level 52" className="h-2.5 shrink-0" />
+            </div>
+            <div className="mt-0.5 flex items-center gap-1 text-[8.5px] text-linkup-muted">
+              <span>@mika.voice</span>
+              <Copy size={8} />
+            </div>
+            <div className="mt-1 flex items-center gap-2.5 text-[8.5px]">
+              <span><b className="font-display text-[10px] text-white">142</b> <span className="text-linkup-muted">Following</span></span>
+              <span><b className="font-display text-[10px] text-white">1.2k</b> <span className="text-linkup-muted">Followers</span></span>
             </div>
           </div>
-          <ChevronRight size={14} className="text-linkup-muted" />
+          <ChevronRight size={15} className="shrink-0 text-white/50" />
         </div>
 
-        {/* Stats Row: Login Streak | Visitors */}
-        <div className="grid grid-cols-2 gap-2">
-          <div className="flex items-center gap-2 rounded-xl bg-linkup-surface p-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-linkup-orange/15">
-              <Flame size={14} className="text-linkup-orange" />
-            </span>
+        {/* Stats Row: Day Streak | Visitors (_StatsRow, #2A2A2A cards) */}
+        <div className="grid grid-cols-2 gap-1.5">
+          <div className="flex items-center justify-between rounded-xl bg-[#2A2A2A] px-2.5 py-2">
             <div>
-              <p className="font-display text-xs font-bold">14 days</p>
-              <p className="text-[8.5px] text-linkup-muted">Login Streak</p>
+              <p className="font-display text-xs font-extrabold leading-none text-white">🔥 14</p>
+              <p className="mt-1 text-[8px] text-linkup-muted">Day Streak</p>
             </div>
+            <span className="text-base">🎁</span>
           </div>
-          <div className="flex items-center gap-2 rounded-xl bg-linkup-surface p-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-linkup-cyan/15">
-              <Eye size={14} className="text-linkup-cyan" />
-            </span>
+          <div className="flex items-center justify-between rounded-xl bg-[#2A2A2A] px-2.5 py-2">
             <div>
-              <p className="font-display text-xs font-bold">96</p>
-              <p className="text-[8.5px] text-linkup-muted">Visitors</p>
+              <Eye size={12} className="text-white/75" />
+              <p className="mt-0.5 text-[8px] text-linkup-muted">Visitors</p>
             </div>
-          </div>
-        </div>
-
-        {/* Moments & Shorts, Bookmarks, Engagement cards */}
-        <div className="space-y-2">
-          {[
-            { icon: Sparkles, color: 'text-linkup-magenta', bg: 'bg-linkup-magenta/15', title: 'Moments & Shorts', sub: '24 posts · 8 shorts' },
-            { icon: Bookmark, color: 'text-linkup-cyan', bg: 'bg-linkup-cyan/15', title: 'Bookmarks', sub: 'Saved posts & clips' },
-            { icon: TrendingUp, color: 'text-linkup-success', bg: 'bg-linkup-success/15', title: 'Monthly Engagement', sub: '4.8k views · 612 likes' },
-          ].map(({ icon: Icon, color, bg, title, sub }) => (
-            <div key={title} className="flex items-center gap-2.5 rounded-xl bg-linkup-surface px-2.5 py-2">
-              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${bg}`}>
-                <Icon size={13} className={color} />
+            <div className="flex items-baseline gap-1">
+              <span className="font-display text-xs font-extrabold text-white">96</span>
+              <span className="rounded-full border border-linkup-success/60 bg-linkup-success/20 px-1 text-[7px] font-bold text-linkup-success">
+                +4
               </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-semibold">{title}</p>
-                <p className="text-[8.5px] text-linkup-muted">{sub}</p>
-              </div>
-              <ChevronRight size={13} className="text-linkup-muted" />
             </div>
-          ))}
+          </div>
         </div>
 
-        {/* Action Cards Row: Profile Boost | Shop */}
-        <div className="grid grid-cols-2 gap-2">
-          <div className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-br from-linkup-purple to-linkup-purple-light py-2.5 text-[10px] font-bold">
-            <Rocket size={12} /> Profile Boost
+        {/* Real neon-mascot Profile banner cards */}
+        <div className="space-y-1.5">
+          <div className="relative flex items-center overflow-hidden rounded-full">
+            <img src="/assets/profile/profile_moments_shorts.png" alt="Moments & Shorts" className="w-full object-contain" />
+            <span className="absolute right-2.5 flex items-center gap-0.5 font-display text-[11px] font-bold text-white">
+              32 <ChevronRight size={12} className="text-white/55" />
+            </span>
           </div>
-          <div className="flex items-center justify-center gap-1.5 rounded-xl bg-linkup-surface-light py-2.5 text-[10px] font-bold text-linkup-gold">
-            <ShoppingBag size={12} /> Shop
+          <div className="relative flex items-center overflow-hidden rounded-full">
+            <img src="/assets/profile/profile_bookmarks.png" alt="Bookmarks" className="w-full object-contain" />
+            <span className="absolute right-2.5 flex items-center gap-0.5 font-display text-[11px] font-bold text-white">
+              18 <ChevronRight size={12} className="text-white/55" />
+            </span>
           </div>
+          <div className="relative flex items-center overflow-hidden rounded-full">
+            <img src="/assets/profile/profile_engagement.png" alt="Engagement" className="w-full object-contain" />
+            <span className="absolute right-2.5 flex items-center">
+              <ChevronRight size={12} className="text-white/55" />
+            </span>
+          </div>
+        </div>
+
+        {/* Full-width Shop Banner (shop_banner.jpg) */}
+        <div className="overflow-hidden rounded-2xl shadow-md shadow-blue-600/25">
+          <img src="/assets/profile/shop_banner.jpg" alt="LinkUp Shop" className="h-[68px] w-full object-cover" />
+        </div>
+
+        {/* VIP-X Saved Streams card */}
+        <div className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] px-2.5 py-2">
+          <Video size={14} className="shrink-0 text-white" />
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-[10px] font-bold leading-tight text-white">Saved Streams</p>
+            <p className="truncate text-[7.5px] text-white/75">Watch, Clip to Moments/Shorts, or Download</p>
+          </div>
+          <ChevronRight size={12} className="shrink-0 text-white/75" />
         </div>
       </div>
     </ScreenShell>
