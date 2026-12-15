@@ -337,7 +337,7 @@ export const VIPX_EXTRAS = [
   'Priority support',
 ];
 
-// lib/screens/voiceroom/create_room_screen.dart + desktop_broadcast_sheet.dart + functions/src/rtc/desktop_broadcast.js
+// lib/screens/voiceroom/create_room_screen.dart + voiceroom_screen.dart + desktop_broadcast_sheet.dart
 export const ENHANCED_BROADCAST = {
   eligibility: 'LinkUP Creators',
   orientations: [
@@ -346,61 +346,78 @@ export const ENHANCED_BROADCAST = {
       ratio: '16:9',
       label: '16:9 Landscape',
       badge: 'PC Gaming · Full HUD',
-      resolution: '1920×1080 (30fps) or 1280×720 (60fps)',
-      sceneTitle: 'Ranked Arena · Live from OBS',
-      sceneSub: 'Full widescreen gameplay capture + transparent LinkUp HUD',
+      image: '/assets/broadcast/gaming-16x9.jpg',
+      roomTitle: 'Ranked Arena Grind 🎮',
+      hostName: 'KaiFPS',
+      roomLevel: 12,
+      language: 'EN',
+      viewers: 342,
+      fanTag: 'ACE',
+      caption: 'Nice push! Rotating to mid right now — watch the flank!',
+      obsBadge: 'OBS · 16:9',
+      summary:
+        'Your 16:9 widescreen gameplay sits cleanly above live chat in portrait mode, and viewers can tap Fullscreen anytime for Landscape Theater.',
     },
     {
       id: 'portrait',
       ratio: '9:16',
       label: '9:16 Portrait',
       badge: 'Vertical VTuber',
-      resolution: '1080×1920 (30fps) or 720×1280 (60fps)',
-      sceneTitle: 'VTuber Late-Night Talk · OBS',
-      sceneSub: 'Fullscreen vertical avatar rig + live gift & chat alerts',
+      image: '/assets/broadcast/vtuber-9x16.jpg',
+      roomTitle: 'Late-Night VTuber Chat ✨',
+      hostName: 'SoraVT',
+      roomLevel: 18,
+      language: 'EN · JP',
+      viewers: 518,
+      fanTag: 'SORA',
+      caption: 'Thank you so much for the Rose Castle, Sana! Welcome to the stream!',
+      obsBadge: 'OBS',
+      summary:
+        'Your Live2D or 3D VTuber rig fills the entire mobile screen edge-to-edge with live chat, AI captions, and gift alerts layered cleanly around you.',
     },
   ],
-  protocols: [
+  creatorPaths: [
     {
-      id: 'whip',
-      label: 'WHIP (OBS 30+)',
-      tag: 'Sub-Second · Fastest',
-      detail: 'WebRTC WHIP ingest for ultra-low-latency interaction with live room chat and gift animations.',
+      id: 'gamers',
+      tag: 'For PC Gamers · 16:9 Landscape',
+      title: 'Full-HUD Gameplay Without Cropping or Alt-Tabbing',
+      points: [
+        'Broadcast widescreen 16:9 gameplay straight from OBS Studio so viewers never miss your scoreboard, minimap, or clutch plays — with one-tap Fullscreen Landscape Theater.',
+        'Keep your phone beside your keyboard in echo-free Mobile Companion Mode to read chat, moderate, drop Goodie Bags, and hype your community without leaving your match.',
+        'Host post-match chill sessions or squad watch parties in 10-seat Voice Rooms right after your stream ends.',
+      ],
     },
     {
-      id: 'rtmp',
-      label: 'RTMP / RTMPS',
-      tag: 'Universal',
-      detail: 'Works with OBS Studio, Streamlabs, and any RTMP encoder across North America, Europe & Asia-Pacific.',
+      id: 'vtubers',
+      tag: 'For VTubers · 9:16 Portrait',
+      title: 'Full-Screen Vertical Stage Built for Live2D & 3D Avatars',
+      points: [
+        'Stream your VTuber avatar edge-to-edge in vertical 9:16 from OBS Studio — designed natively for mobile discovery and high-engagement live rooms.',
+        'Bring LinkUp live chat and animated Gift & Goodie Bag alerts straight onto your OBS canvas using transparent browser overlays.',
+        'Stay in character while your phone acts as a quiet studio controller for chat replies, room moderation, and Fanclub shoutouts.',
+      ],
     },
   ],
-  regions: ['North America', 'Europe', 'Asia-Pacific'],
-  overlays: [
-    { name: 'Combined (Chat + Gift Alerts)', detail: 'Single transparent OBS Browser Source for live chat & alerts' },
-    { name: 'Live Chat Feed Only', detail: 'Clean bottom-left glass chat overlay' },
-    { name: 'Gift & Goodie Bag Alerts Only', detail: 'Top-center animated gift & drop alerts' },
-  ],
-  recommendedObs: [
-    { label: 'Encoder', value: 'x264 or NVENC (H.264)' },
-    { label: 'Rate Control', value: 'CBR · 3500–5000 Kbps' },
-    { label: 'Low Latency', value: '1s Keyframe · 0 B-Frames · zerolatency' },
-  ],
-  highlights: [
+  platformBenefits: [
     {
-      title: 'Sub-Second WHIP & Universal RTMP',
-      detail: 'Stream directly from OBS Studio using WHIP (OBS 30+) or RTMP/RTMPS with regional ingest servers, one-tap Copy Full Setup, key rotation, and automatic revocation when the room ends.',
+      title: 'Reach Fans Across 19 Languages',
+      detail:
+        'Stream naturally in your own language while international viewers follow every callout and joke via real-time AI Live Captions and translated room chat.',
     },
     {
-      title: 'Transparent OBS Browser Overlays',
-      detail: 'Add LinkUp live chat and animated Gift / Goodie Bag alerts straight onto your OBS canvas via private token-protected Browser Source URLs.',
+      title: 'Up to 60% Creator Diamonds & Fanclubs',
+      detail:
+        'Monetize from day one with animated virtual gifts, Goodie Bags, Treasure Chests, and recurring Host Fanclubs featuring Exclusive Fan Badges & Priority Stage Access.',
     },
     {
-      title: 'Mobile Companion Mode',
-      detail: 'Your phone joins echo-free (no camera or mic clash) so you can moderate, read chat, drop Goodie Bags, and run AI Live Captions while OBS handles video & audio.',
+      title: 'Clip Highlights Into Moments & Shorts',
+      detail:
+        'With VIP-X Saved Live Streams, revisit your broadcasts and clip top gaming clutches or funniest VTuber moments straight into vertical Shorts to grow offline.',
     },
     {
-      title: 'Built for Gamers & VTubers',
-      detail: 'Switch between 16:9 Landscape widescreen for PC gaming HUDs and 9:16 Portrait fullscreen for Live2D/3D VTuber avatars — up to 1080p30 or 720p60.',
+      title: 'Built-In Community Between Streams',
+      detail:
+        'Keep your audience active even when OBS is offline with Public & Private Group Chats, LINK Relationships, and direct room invites.',
     },
   ],
 };
