@@ -47,13 +47,13 @@ export const APP_TABS = [
     id: 'rooms',
     title: 'Voice & Live Rooms',
     short: 'Rooms',
-    blurb: 'Host or join live voice and video rooms with 2 host seats and 8 guest seats. Pick a topic, go on stage, and get discovered.',
+    blurb: 'Host or join live voice and video rooms with 2 host seats and 8 guest seats, or go live from PC via Enhanced OBS Broadcasting for Gamers & VTubers.',
     points: [
       '2 host + 8 guest seats on every stage',
-      'Voice and Live (video) room types',
+      'Voice, Mobile Live & Enhanced OBS Desktop Streaming',
+      '16:9 PC Gaming & 9:16 Vertical VTuber modes',
       'AI live captions while people speak',
-      'Room Boosts to reach more listeners',
-      'Floating mini-window on Android',
+      'Room Boosts & floating mini-window on Android',
       'Moderator tools, room levels, and room menus',
     ],
   },
@@ -336,3 +336,71 @@ export const VIPX_EXTRAS = [
   'LinkUP Gradient profile name (VIP-X Lifetime)',
   'Priority support',
 ];
+
+// lib/screens/voiceroom/create_room_screen.dart + desktop_broadcast_sheet.dart + functions/src/rtc/desktop_broadcast.js
+export const ENHANCED_BROADCAST = {
+  eligibility: 'LinkUP Creators',
+  orientations: [
+    {
+      id: 'landscape',
+      ratio: '16:9',
+      label: '16:9 Landscape',
+      badge: 'PC Gaming · Full HUD',
+      resolution: '1920×1080 (30fps) or 1280×720 (60fps)',
+      sceneTitle: 'Ranked Arena · Live from OBS',
+      sceneSub: 'Full widescreen gameplay capture + transparent LinkUp HUD',
+    },
+    {
+      id: 'portrait',
+      ratio: '9:16',
+      label: '9:16 Portrait',
+      badge: 'Vertical VTuber',
+      resolution: '1080×1920 (30fps) or 720×1280 (60fps)',
+      sceneTitle: 'VTuber Late-Night Talk · OBS',
+      sceneSub: 'Fullscreen vertical avatar rig + live gift & chat alerts',
+    },
+  ],
+  protocols: [
+    {
+      id: 'whip',
+      label: 'WHIP (OBS 30+)',
+      tag: 'Sub-Second · Fastest',
+      detail: 'WebRTC WHIP ingest for ultra-low-latency interaction with live room chat and gift animations.',
+    },
+    {
+      id: 'rtmp',
+      label: 'RTMP / RTMPS',
+      tag: 'Universal',
+      detail: 'Works with OBS Studio, Streamlabs, and any RTMP encoder across North America, Europe & Asia-Pacific.',
+    },
+  ],
+  regions: ['North America', 'Europe', 'Asia-Pacific'],
+  overlays: [
+    { name: 'Combined (Chat + Gift Alerts)', detail: 'Single transparent OBS Browser Source for live chat & alerts' },
+    { name: 'Live Chat Feed Only', detail: 'Clean bottom-left glass chat overlay' },
+    { name: 'Gift & Goodie Bag Alerts Only', detail: 'Top-center animated gift & drop alerts' },
+  ],
+  recommendedObs: [
+    { label: 'Encoder', value: 'x264 or NVENC (H.264)' },
+    { label: 'Rate Control', value: 'CBR · 3500–5000 Kbps' },
+    { label: 'Low Latency', value: '1s Keyframe · 0 B-Frames · zerolatency' },
+  ],
+  highlights: [
+    {
+      title: 'Sub-Second WHIP & Universal RTMP',
+      detail: 'Stream directly from OBS Studio using WHIP (OBS 30+) or RTMP/RTMPS with regional ingest servers, one-tap Copy Full Setup, key rotation, and automatic revocation when the room ends.',
+    },
+    {
+      title: 'Transparent OBS Browser Overlays',
+      detail: 'Add LinkUp live chat and animated Gift / Goodie Bag alerts straight onto your OBS canvas via private token-protected Browser Source URLs.',
+    },
+    {
+      title: 'Mobile Companion Mode',
+      detail: 'Your phone joins echo-free (no camera or mic clash) so you can moderate, read chat, drop Goodie Bags, and run AI Live Captions while OBS handles video & audio.',
+    },
+    {
+      title: 'Built for Gamers & VTubers',
+      detail: 'Switch between 16:9 Landscape widescreen for PC gaming HUDs and 9:16 Portrait fullscreen for Live2D/3D VTuber avatars — up to 1080p30 or 720p60.',
+    },
+  ],
+};

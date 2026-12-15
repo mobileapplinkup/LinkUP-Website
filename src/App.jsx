@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import Navbar from './components/Navbar.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import AppPreviewSection from './components/AppPreviewSection.jsx';
+import EnhancedBroadcastSection from './components/EnhancedBroadcastSection.jsx';
 import SocialLinksSection from './components/SocialLinksSection.jsx';
 import TokenStoreSection from './components/TokenStoreSection.jsx';
 import PricingSection from './components/PricingSection.jsx';
@@ -60,6 +61,7 @@ export default function App() {
       <main>
         <HeroSection onDownload={openDownload} />
         <AppPreviewSection />
+        <EnhancedBroadcastSection />
         <SocialLinksSection />
         <TokenStoreSection onOpenAuth={openAuth} />
         <PricingSection onDownload={openDownload} onOpenAuth={openAuth} />

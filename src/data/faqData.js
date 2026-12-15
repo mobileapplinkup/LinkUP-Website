@@ -17,7 +17,7 @@ export const FAQS = [
   },
   {
     q: 'Does LinkUp support live video streaming?',
-    a: 'Yes. In addition to audio Voice Rooms, creators can host Solo Live Streams or Group Live Streams with on-screen guest tiles, real-time chat, gifting, and Host Fanclubs.',
+    a: 'Yes. In addition to audio Voice Rooms, creators can host Solo Live Streams or Group Live Streams on mobile, or go live from PC with Enhanced Desktop Broadcasting via OBS Studio for Gamers & VTubers — supporting 16:9 Landscape PC Gaming and 9:16 Portrait VTuber streams over sub-second WHIP or universal RTMP/RTMPS, transparent OBS chat & gift overlays, and echo-free Mobile Companion Mode.',
   },
   {
     q: 'Is LinkUp free to download on iPhone and Android?',

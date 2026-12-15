@@ -25,7 +25,7 @@ export default function Footer({ onOpenDoc }) {
             <Mail size={15} /> {APP.supportEmail}
           </a>
         </div>
-        <FooterCol title="Product" links={[['#features', 'Features'], ['#links', 'LINK & Fanclubs'], ['#pricing', 'VIP & Pricing']]} />
+        <FooterCol title="Product" links={[['#features', 'Features'], ['#broadcast', 'Enhanced Broadcasting'], ['#links', 'LINK & Fanclubs'], ['#pricing', 'VIP & Pricing']]} />
         <FooterCol title="Legal" docs={[['privacy', 'Privacy Policy'], ['terms', 'Terms of Service'], ['safety', 'Community & Safety']]} onOpenDoc={onOpenDoc} />
         <FooterCol title="Support" docs={[['support', 'Help Center'], ['support', 'Delete my account']]} onOpenDoc={onOpenDoc} />
       </div>
