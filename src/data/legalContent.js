@@ -115,6 +115,7 @@ export const LEGAL_DOCS = [
           'Stalking: Stalking, cyberstalking, non-consensual tracking, doxxing, or persistent unwanted contact with another user.',
           'Threats & Violence: Making threats of violence, physical harm, death, extortion, or intimidation against any person or group.',
           'Fraud, Scams & Impersonation: Deceiving users for financial gain, phishing, or impersonating another individual or LinkUp staff.',
+          'Copyright Infringement: Uploading, posting, streaming, or sharing copyrighted music, video, images, artwork, or other protected material without authorization from the copyright owner.',
           'AI Personas & Alternate Identities in Connect (Matchmaking): Matchmaking in the Connect section is strictly for real people only. LinkUp reserves the right to immediately suspend or permanently delete a user\'s account without refund if they are caught or reported for using AI personas, AI-generated profiles or photos, bots, or any alternate or fabricated identity within the Connect section.',
         ],
       },
@@ -133,20 +134,29 @@ export const LEGAL_DOCS = [
         ],
       },
       {
-        h: '6. Virtual Currency (LINK Tokens & Diamonds), VIP & Subscriptions',
+        h: '6. Copyright & DMCA Policy',
+        p: [
+          'LinkUp respects the intellectual property rights of others and complies with applicable copyright laws, including the Digital Millennium Copyright Act (DMCA). You may only upload, post, or stream content that you own or have explicit legal permission to use.',
+          'LinkUp reserves the right, in its sole discretion and with or without prior notice, to remove, disable access to, or take down any user-uploaded content, Moments, Shorts, profile media, audio, or live streams alleged or determined to infringe copyright.',
+          'Depending on the severity and frequency of copyright violations—including repeat infringement—LinkUp may impose penalties ranging from financial fines or forfeiture/recovery of damages where permitted by law, to temporary account bans (such as 3-day or 7-day suspensions), up to permanent account termination and deletion without refund.',
+          `If you believe content hosted on LinkUp infringes your copyright, please contact us at ${APP.supportEmail} with identification of the copyrighted work, the specific infringing material on LinkUp, your contact details, and a good-faith statement that the use is unauthorized.`,
+        ],
+      },
+      {
+        h: '7. Virtual Currency (LINK Tokens & Diamonds), VIP & Subscriptions',
         p: ['LinkUp offers virtual items including LINK Tokens, virtual Gifts, Entrance Effects, Avatar Frames, Chat Bubbles, Boosts, and VIP / VIP-X memberships.'],
         list: [
           'LINK Tokens & Virtual Items: LINK Tokens are a limited, non-transferable license to use virtual features within LinkUp. All purchases of LINK Tokens and virtual items through the Apple App Store or Google Play Store are final and non-refundable, except as required by applicable law.',
           'VIP & VIP-X Subscriptions: Recurring subscriptions automatically renew through your Apple App Store or Google Play Store account unless canceled at least 24 hours before the end of the current billing period.',
-          'Creator Diamonds & Payouts: Eligible users who receive virtual gifts earn Diamonds, which may be converted to LINK Tokens or withdrawn via Stripe Connect subject to identity verification, minimum withdrawal thresholds, and compliance with these Terms. Accounts terminated for violations of Section 3 forfeit any unwithdrawn balances.',
+          'Creator Diamonds & Payouts: Eligible users who receive virtual gifts earn Diamonds, which may be converted to LINK Tokens or withdrawn via Stripe Connect subject to identity verification, minimum withdrawal thresholds, and compliance with these Terms. Accounts terminated for violations of Section 3 or Section 6 forfeit any unwithdrawn balances.',
         ],
       },
       {
-        h: '7. Disclaimers & Limitation of Liability',
+        h: '8. Disclaimers & Limitation of Liability',
         p: ['THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. TO THE MAXIMUM EXTENT PERMITTED BY UNITED STATES LAW, LINKUP SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS, OR GOODWILL ARISING OUT OF USER INTERACTIONS OR YOUR USE OF THE SERVICES.'],
       },
       {
-        h: '8. Governing Law & Contact Us',
+        h: '9. Governing Law & Contact Us',
         p: [
           'These Terms are governed by and construed in accordance with the laws of the United States, without regard to conflict of law principles.',
           `If you have any questions about these Terms of Service, please visit our website at ${LEGAL_META.website} or contact us at ${APP.supportEmail}.`,
