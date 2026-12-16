@@ -873,51 +873,59 @@ function ProfileScreen() {
             </div>
             <div className="mt-1 flex items-center gap-2.5 text-[8.5px]">
               <span><b className="font-display text-[10px] text-white">142</b> <span className="text-linkup-muted">Following</span></span>
-              <span><b className="font-display text-[10px] text-white">1.2k</b> <span className="text-linkup-muted">Followers</span></span>
+              <span><b className="font-display text-[10px] text-linkup-success">1.2k</b> <span className="text-linkup-muted">Followers</span></span>
             </div>
           </div>
           <ChevronRight size={15} className="shrink-0 text-white/50" />
         </div>
 
-        {/* Stats Row: Day Streak | Visitors (_StatsRow, #2A2A2A cards) */}
-        <div className="grid grid-cols-2 gap-1.5">
-          <div className="flex items-center justify-between rounded-xl bg-[#2A2A2A] px-2.5 py-2">
-            <div>
-              <p className="font-display text-xs font-extrabold leading-none text-white">🔥 14</p>
-              <p className="mt-1 text-[8px] text-linkup-muted">Day Streak</p>
+        {/* Stats Row: Day Streak | Visitors | Matches (_StatsRow, 3 equal #2A2A2A cards) */}
+        <div className="grid grid-cols-3 gap-1.5">
+          <div className="flex flex-col justify-center rounded-xl bg-[#2A2A2A] px-2 py-2">
+            <div className="flex items-center gap-1">
+              <span className="text-[11px] leading-none">🔥</span>
+              <span className="font-display text-xs font-extrabold leading-none text-white">14</span>
             </div>
-            <span className="text-base">🎁</span>
+            <p className="mt-1 truncate text-[7.5px] font-medium text-linkup-muted">Day Streak</p>
           </div>
-          <div className="flex items-center justify-between rounded-xl bg-[#2A2A2A] px-2.5 py-2">
-            <div>
-              <Eye size={12} className="text-white/75" />
-              <p className="mt-0.5 text-[8px] text-linkup-muted">Visitors</p>
-            </div>
-            <div className="flex items-baseline gap-1">
-              <span className="font-display text-xs font-extrabold text-white">96</span>
-              <span className="rounded-full border border-linkup-success/60 bg-linkup-success/20 px-1 text-[7px] font-bold text-linkup-success">
+          <div className="flex flex-col justify-center rounded-xl bg-[#2A2A2A] px-2 py-2">
+            <div className="flex items-center gap-1">
+              <Eye size={11} className="shrink-0 text-white/75" />
+              <span className="font-display text-xs font-extrabold leading-none text-white">96</span>
+              <span className="rounded-full border border-linkup-error/70 bg-linkup-error/20 px-1 py-[0.5px] text-[6.5px] font-bold leading-none text-linkup-error">
                 +4
               </span>
             </div>
+            <p className="mt-1 truncate text-[7.5px] font-medium text-linkup-muted">Visitors</p>
+          </div>
+          <div className="flex flex-col justify-center rounded-xl bg-[#2A2A2A] px-2 py-2">
+            <div className="flex items-center gap-1">
+              <Heart size={11} className="shrink-0 fill-linkup-magenta text-linkup-magenta" />
+              <span className="font-display text-xs font-extrabold leading-none text-white">12</span>
+              <span className="rounded-full border border-linkup-magenta/70 bg-linkup-magenta/20 px-1 py-[0.5px] text-[6.5px] font-bold leading-none text-linkup-magenta">
+                +3
+              </span>
+            </div>
+            <p className="mt-1 truncate text-[7.5px] font-medium text-linkup-muted">Matches</p>
           </div>
         </div>
 
-        {/* Real neon-mascot Profile banner cards */}
+        {/* Real neon-mascot Profile .webp banner cards */}
         <div className="space-y-1.5">
           <div className="relative flex items-center overflow-hidden rounded-full">
-            <img src="/assets/profile/profile_moments_shorts.png" alt="Moments & Shorts" className="w-full object-contain" />
+            <img src="/assets/profile/profile_moments_shorts.webp" alt="Moments & Shorts" className="w-full object-contain" />
             <span className="absolute right-2.5 flex items-center gap-0.5 font-display text-[11px] font-bold text-white">
               32 <ChevronRight size={12} className="text-white/55" />
             </span>
           </div>
           <div className="relative flex items-center overflow-hidden rounded-full">
-            <img src="/assets/profile/profile_bookmarks.png" alt="Bookmarks" className="w-full object-contain" />
+            <img src="/assets/profile/profile_bookmarks.webp" alt="Bookmarks" className="w-full object-contain" />
             <span className="absolute right-2.5 flex items-center gap-0.5 font-display text-[11px] font-bold text-white">
               18 <ChevronRight size={12} className="text-white/55" />
             </span>
           </div>
           <div className="relative flex items-center overflow-hidden rounded-full">
-            <img src="/assets/profile/profile_engagement.png" alt="Engagement" className="w-full object-contain" />
+            <img src="/assets/profile/profile_engagement.webp" alt="Engagement" className="w-full object-contain" />
             <span className="absolute right-2.5 flex items-center">
               <ChevronRight size={12} className="text-white/55" />
             </span>
@@ -926,17 +934,15 @@ function ProfileScreen() {
 
         {/* Full-width Shop Banner (shop_banner.jpg) */}
         <div className="overflow-hidden rounded-2xl shadow-md shadow-blue-600/25">
-          <img src="/assets/profile/shop_banner.jpg" alt="LinkUp Shop" className="h-[68px] w-full object-cover" />
+          <img src="/assets/profile/shop_banner.jpg" alt="LinkUp Shop" className="h-[64px] w-full object-cover" />
         </div>
 
-        {/* VIP-X Saved Streams card */}
-        <div className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] px-2.5 py-2">
-          <Video size={14} className="shrink-0 text-white" />
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-[10px] font-bold leading-tight text-white">Saved Streams</p>
-            <p className="truncate text-[7.5px] text-white/75">Watch, Clip to Moments/Shorts, or Download</p>
-          </div>
-          <ChevronRight size={12} className="shrink-0 text-white/75" />
+        {/* VIP-X Saved Streams .webp banner card */}
+        <div className="relative flex items-center overflow-hidden rounded-full">
+          <img src="/assets/profile/profile_saved_streams.webp" alt="Saved Streams" className="w-full object-contain" />
+          <span className="absolute right-2.5 flex items-center gap-0.5 font-display text-[11px] font-bold text-white">
+            4 <ChevronRight size={12} className="text-white/55" />
+          </span>
         </div>
       </div>
     </ScreenShell>
