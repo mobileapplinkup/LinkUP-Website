@@ -5,6 +5,7 @@ import { FEATURE_MATRIX, VIP_PRICES, VIPX_EXTRAS } from '../data/linkupData.js';
 import { functions, isFirebaseConfigured } from '../lib/firebase.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { SectionHeader } from './ui.jsx';
+import StripeEmbeddedCheckoutModal from './StripeEmbeddedCheckoutModal.jsx';
 
 const BILLING = [
   { id: 'monthly', label: 'Monthly', suffix: '/mo' },
@@ -95,6 +96,7 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
   const [busyId, setBusyId] = useState('');
   const [error, setError] = useState('');
   const [statusNotice, setStatusNotice] = useState(null);
+  const [checkoutSession, setCheckoutSession] = useState(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -116,7 +118,7 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
   const vipPrice = VIP_PRICES.vip[vipBilling];
   const vipxPrice = VIP_PRICES.vipX[vipxBilling];
 
-  const handleSubscribe = async (productId) => {
+  const handleSubscribe = async (productId, label) => {
     setError('');
     if (!user) {
       onOpenAuth?.();
@@ -130,9 +132,13 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
     try {
       const createVipCheckout = httpsCallable(functions, 'createWebVipCheckout');
       const res = await createVipCheckout({ productId });
-      const url = res?.data?.checkoutUrl;
-      if (!url) throw new Error('Could not open Stripe Checkout.');
-      window.location.href = url;
+      const clientSecret = res?.data?.client_secret;
+      if (!clientSecret) throw new Error('Could not start Stripe Embedded Checkout.');
+      setCheckoutSession({
+        clientSecret,
+        title: label,
+        subtitle: '10% Web Discount applied · Activates immediately on your LinkUp account.',
+      });
     } catch (err) {
       setError(err?.message || 'Could not start subscription checkout. Please try again.');
     } finally {
@@ -205,7 +211,12 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
             ]}
             cta={user ? `Get VIP (${fmtUsd(vipPrice.web)}${vipMeta.suffix})` : 'Sign in for 10% off VIP'}
             busy={busyId === vipPrice.webProductId}
-            onCta={() => handleSubscribe(vipPrice.webProductId)}
+            onCta={() =>
+              handleSubscribe(
+                vipPrice.webProductId,
+                `LinkUp VIP (${vipMeta.label}) — ${fmtUsd(vipPrice.web)}${vipMeta.suffix}`,
+              )
+            }
           >
             <BillingToggle value={vipBilling} onChange={setVipBilling} label="VIP billing period" />
           </PlanCard>
@@ -224,7 +235,12 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
             ]}
             cta={user ? `Get VIP-X (${fmtUsd(vipxPrice.web)}${vipxMeta.suffix})` : 'Sign in for 10% off VIP-X'}
             busy={busyId === vipxPrice.webProductId}
-            onCta={() => handleSubscribe(vipxPrice.webProductId)}
+            onCta={() =>
+              handleSubscribe(
+                vipxPrice.webProductId,
+                `LinkUp VIP-X (${vipxMeta.label}) — ${fmtUsd(vipxPrice.web)}${vipxMeta.suffix}`,
+              )
+            }
           >
             <BillingToggle value={vipxBilling} onChange={setVipxBilling} label="VIP-X billing period" />
           </PlanCard>
@@ -269,6 +285,11 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
           </table>
         </div>
       </div>
+
+      <StripeEmbeddedCheckoutModal
+        session={checkoutSession}
+        onClose={() => setCheckoutSession(null)}
+      />
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { WEB_DIAMOND_PACKAGES, WEB_TOKEN_PACKAGES } from '../data/linkupData.js'
 import { functions, isFirebaseConfigured } from '../lib/firebase.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { DiamondIcon, LinkTokenIcon, SectionHeader, fmt, fmtDiamonds } from './ui.jsx';
+import StripeEmbeddedCheckoutModal from './StripeEmbeddedCheckoutModal.jsx';
 
 export default function TokenStoreSection({ onOpenAuth }) {
   const { user, profile, tokens, diamonds, earnedDiamonds, paidDiamonds } = useAuth();
@@ -14,6 +15,7 @@ export default function TokenStoreSection({ onOpenAuth }) {
   const [busyId, setBusyId] = useState('');
   const [error, setError] = useState('');
   const [statusNotice, setStatusNotice] = useState(null);
+  const [checkoutSession, setCheckoutSession] = useState(null);
 
   useEffect(() => {
     const syncHash = () => {
@@ -67,9 +69,13 @@ export default function TokenStoreSection({ onOpenAuth }) {
     try {
       const createCheckout = httpsCallable(functions, 'createWebTokenCheckout');
       const res = await createCheckout({ productId: pack.id, quantity: 1 });
-      const url = res?.data?.checkoutUrl;
-      if (!url) throw new Error('Could not open Stripe Checkout.');
-      window.location.href = url;
+      const clientSecret = res?.data?.client_secret;
+      if (!clientSecret) throw new Error('Could not start Stripe Embedded Checkout.');
+      setCheckoutSession({
+        clientSecret,
+        title: `${fmt(pack.tokens)} LT Tokens — $${pack.usd}`,
+        subtitle: `Includes +10% Web Bonus (+${fmt(pack.tokens - pack.inAppTokens)} extra LT Tokens) credited instantly to your LinkUp wallet.`,
+      });
     } catch (err) {
       setError(err?.message || 'Could not start checkout. Please try again.');
     } finally {
@@ -91,9 +97,13 @@ export default function TokenStoreSection({ onOpenAuth }) {
     try {
       const createCheckout = httpsCallable(functions, 'createWebDiamondCheckout');
       const res = await createCheckout({ productId: pack.id, quantity: 1 });
-      const url = res?.data?.checkoutUrl;
-      if (!url) throw new Error('Could not open Stripe Checkout.');
-      window.location.href = url;
+      const clientSecret = res?.data?.client_secret;
+      if (!clientSecret) throw new Error('Could not start Stripe Embedded Checkout.');
+      setCheckoutSession({
+        clientSecret,
+        title: `${fmt(pack.diamonds)} Diamonds — $${pack.usd}`,
+        subtitle: `Includes +10% Web Bonus (+${fmt(pack.diamonds - pack.inAppDiamonds)} extra Paid Diamonds) credited instantly to your LinkUp wallet.`,
+      });
     } catch (err) {
       setError(err?.message || 'Could not start Diamond checkout. Please try again.');
     } finally {
@@ -355,6 +365,11 @@ export default function TokenStoreSection({ onOpenAuth }) {
           </span>
         </div>
       </div>
+
+      <StripeEmbeddedCheckoutModal
+        session={checkoutSession}
+        onClose={() => setCheckoutSession(null)}
+      />
     </section>
   );
 }
