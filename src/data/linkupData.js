@@ -39,8 +39,6 @@ export const LANGUAGES = [
   'Indonesian', 'Dutch', 'Swedish',
 ];
 
-export const LOOKING_FOR = ['Friendship', 'Casual', 'Long-term', 'Marriage'];
-
 // lib/screens/main_shell.dart — the 5 bottom-nav tabs
 export const APP_TABS = [
   {
@@ -59,16 +57,16 @@ export const APP_TABS = [
   },
   {
     id: 'connect',
-    title: 'Connect & Matchmaking',
-    short: 'Connect',
-    blurb: 'Find language partners and new friends worldwide. Profiles show native and learning languages, fluency, interests, and personality.',
+    title: 'LINK Connections',
+    short: 'LINK',
+    blurb: 'Discover language partners and new friends locally or worldwide. Profiles show native and learning languages, fluency, interests, and personality.',
     points: [
       '19 languages with 1–5 fluency levels',
       'MBTI, zodiac, blood type, and occupation',
       'Places visited and places you want to visit',
-      'Filters: Serious Learners, Nearby, City, Gender',
-      'Looking for friendship, casual, long-term, or marriage',
-      'Matching that uses your whole profile',
+      'Local & International location filters and Gender filters',
+      'Profile Boosts & extended profile discovery',
+      'Real people only — strict anti-bot & anti-AI-persona policy',
     ],
   },
   {
@@ -340,7 +338,7 @@ export const FEATURE_MATRIX = [
   { feature: 'AI live captions', free: false, vip: false, vipx: 'Unlimited' },
   { feature: 'Save live streams (watch, clip & download)', free: false, vip: false, vipx: true },
   { feature: 'See who liked your profile (Hearts)', free: false, vip: false, vipx: true },
-  { feature: 'Matchmaking (Connect) & 18+ badge', free: false, vip: false, vipx: true },
+  { feature: 'LINK Connections & Identity badge', free: false, vip: false, vipx: true },
   { feature: 'Message memory & chat sync', free: false, vip: false, vipx: true },
   { feature: 'LinkUP Gradient profile name', free: false, vip: false, vipx: 'Lifetime' },
 ];
@@ -350,8 +348,8 @@ export const VIPX_EXTRAS = [
   'Unlimited AI live captions in Voice & Live rooms',
   'Save live streams — watch, clip to Moments/Shorts & download',
   'See who liked your profile (Hearts tab)',
-  'Matchmaking (Connect), unlimited likes & 18+ verification badge',
-  'View all photos, extended profiles & priority matching',
+  'LINK Connections, unlimited likes & Identity Verification badge',
+  'View all photos, extended profiles & priority discovery',
   'Message memory & chat sync',
   'LinkUP Gradient profile name (VIP-X Lifetime)',
   'Priority support',

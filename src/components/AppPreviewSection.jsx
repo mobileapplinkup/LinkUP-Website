@@ -8,7 +8,7 @@ import { APP_TABS, LANGUAGES, ROOM_TOPICS } from '../data/linkupData.js';
 import { Avatar, LinkTokenIcon, Phone, SectionHeader } from './ui.jsx';
 
 const TAB_ICONS = { rooms: Mic, connect: Users, moments: Sparkles, messages: MessageCircle, profile: User };
-const NAV_LABELS = { messages: 'Messages', connect: 'Connect', moments: 'Moments', rooms: 'Voice', profile: 'Profile' };
+const NAV_LABELS = { messages: 'Messages', connect: 'LINK', moments: 'Moments', rooms: 'Voice', profile: 'Profile' };
 
 function ScreenShell({ children }) {
   return (
@@ -220,7 +220,7 @@ function ConnectScreen() {
             <span className="h-1.5 w-1.5 rounded-full bg-white/50" />
             <span className="h-1.5 w-1.5 rounded-full bg-white/50" />
           </div>
-          {/* Age verification badge */}
+          {/* Identity verification badge */}
           <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-md bg-linkup-blue text-white">
             <Check size={11} strokeWidth={3} />
           </span>
@@ -881,7 +881,7 @@ function ProfileScreen() {
           <ChevronRight size={15} className="shrink-0 text-white/50" />
         </div>
 
-        {/* Stats Row: Day Streak | Visitors | Matches (_StatsRow, 3 equal #2A2A2A cards) */}
+        {/* Stats Row: Day Streak | Visitors | LINKed (_StatsRow, 3 equal #2A2A2A cards) */}
         <div className="grid grid-cols-3 gap-1.5">
           <div className="flex flex-col justify-center rounded-xl bg-[#2A2A2A] px-2 py-2">
             <div className="flex items-center gap-1">
@@ -908,7 +908,7 @@ function ProfileScreen() {
                 +3
               </span>
             </div>
-            <p className="mt-1 truncate text-[7.5px] font-medium text-linkup-muted">Matches</p>
+            <p className="mt-1 truncate text-[7.5px] font-medium text-linkup-muted">LINKed</p>
           </div>
         </div>
 

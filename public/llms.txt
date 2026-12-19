@@ -1,6 +1,6 @@
 # LinkUp
 
-> LinkUp ("Talk. Stream. Meet. Belong.") is a global mobile social app for iOS and Android combining live voice rooms, interactive gift rooms, solo and group live video streaming, Enhanced Desktop Broadcasting via OBS Studio for PC Gamers & VTubers, international and local 18+ matchmaking, language learning & exchange in 19 languages with real-time AI translation and live captions, Moments & vertical Shorts, LINK relationships, and Host Fanclubs.
+> LinkUp ("Talk. Stream. Meet. Belong.") is a global mobile social app for iOS and Android combining live voice rooms, interactive gift rooms, solo and group live video streaming, Enhanced Desktop Broadcasting via OBS Studio for PC Gamers & VTubers, local and international LINK Connections, language learning & exchange in 19 languages with real-time AI translation and live captions, Moments & vertical Shorts, LINK relationships, and Host Fanclubs.
 
 - Website: https://linkupmobile.xyz
 - Support: support@linkupmobile.xyz
@@ -23,11 +23,11 @@
 - Includes one-tap Copy Full Setup, stream key reset & automatic revocation on room end, transparent token-protected OBS Browser Source overlays (Combined Chat + Gift Alerts, Live Chat Feed Only, Gift & Goodie Bag Alerts Only; private whispers never exposed), and echo-free Mobile Companion Mode for live chat, moderation, Goodie Bags, and AI Live Captions.
 - Real-time chat, live gifting, viewer lists, Host Fanclubs, and VIP-X Saved Live Streams (7-day private replays, Clip Editor to Moments/Shorts, and download to device).
 
-### 3. International & Local Matchmaking (Connect)
-- Meet language partners, friends, and romantic matches locally (Nearby / City) or internationally across cultures.
-- 18+ age-verified matchmaking section powered by Veriff identity verification (strictly for real people — AI personas, bots, and fabricated identities are prohibited).
-- Rich profiles featuring native and learning languages (1–5 fluency scale), MBTI, zodiac sign, blood type, occupation, hobbies, places visited, and relationship goals (Friendship, Casual, Long-term, Marriage).
-- Location and gender filters, Profile Boosts, VIP-X advanced matchmaking, Hearts (see who liked your profile), and VIP-X Lifetime LinkUP Gradient profile name.
+### 3. LINK Connections (Local & International Discovery)
+- Meet language partners and new friends locally (Nearby / City) or internationally across cultures.
+- Strictly for real people only — AI personas, bots, and fabricated identities are prohibited.
+- Rich profiles featuring native and learning languages (1–5 fluency scale), MBTI, zodiac sign, blood type, occupation, hobbies, and places visited.
+- Location and gender filters, Profile Boosts, VIP-X priority discovery, Hearts (see who liked your profile), and VIP-X Lifetime LinkUP Gradient profile name.
 
 ### 4. Language Learning & Exchange (19 Languages + AI Translation)
 - Supports 19 profile languages: English, Japanese, Spanish, French, German, Korean, Chinese (Simplified), Chinese (Traditional), Portuguese, Arabic, Russian, Italian, Hindi, Thai, Vietnamese, Turkish, Indonesian, Dutch, and Swedish.
@@ -44,7 +44,7 @@
 - Host Fanclubs (unlocking at Room Level 5) with monthly/yearly membership (50 / 500 LINK tokens), 5 Fan Levels (0 to 30,000 XP earned via room stay time, gifts to the host, and room tasks — level kept on lapse), and 3 fanclub perks (Exclusive gift rewards, Priority Stage Access, and Exclusive Fan Badge).
 
 ## Safety & Legal
-- 13+ global community with strict 18+ Veriff age verification for Matchmaking (Connect) and creator payouts, real-people-only Connect policy (no AI personas or bots), One Device One Account policy, Firebase App Check integrity, evidence-based moderation (mandatory screenshot/video proof), and law enforcement reporting for illegal conduct.
+- 13+ global community with 18+ Veriff identity verification for creator payouts and verified roles, real-people-only LINK Connections policy (no AI personas or bots), One Device One Account policy, Firebase App Check integrity, evidence-based moderation (mandatory screenshot/video proof), and law enforcement reporting for illegal conduct.
 - Privacy Policy: https://linkupmobile.xyz/#legal/privacy
 - Terms of Service: https://linkupmobile.xyz/#legal/terms
 - Community & Safety: https://linkupmobile.xyz/#legal/safety

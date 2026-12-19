@@ -341,7 +341,7 @@ export default function TokenStoreSection({ onOpenAuth }) {
 
             <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-linkup-muted">
               <Info size={13} className="shrink-0 text-linkup-diamond" />
-              Paid Diamonds unlock Tip-to-Chat, Pay-to-Unlock content, and Subscriptions. They cannot be exchanged for LT Tokens or withdrawn.
+              Paid Diamonds unlock Pay-to-Unlock content and Subscriptions. They cannot be exchanged for LT Tokens or withdrawn.
             </p>
           </div>
         )}

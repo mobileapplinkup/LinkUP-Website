@@ -2,7 +2,7 @@ import { BadgeCheck, CreditCard, FileText, LifeBuoy, ShieldCheck, Smartphone, Us
 import { SectionHeader } from './ui.jsx';
 
 const TRUST = [
-  { icon: BadgeCheck, color: 'text-linkup-success', title: 'Veriff age verification', body: '18+ identity and age checks through Veriff for Connect matchmaking and creator payouts, plus a verified badge on profiles.' },
+  { icon: BadgeCheck, color: 'text-linkup-success', title: 'Veriff identity verification', body: '18+ identity verification through Veriff for creator payouts and verified roles, plus a verified badge on profiles.' },
   { icon: CreditCard, color: 'text-linkup-diamond', title: 'Secure payouts & billing', body: 'Creator payouts run through Stripe Connect. Purchases go through the App Store, Google Play, or Stripe Web Checkout.' },
   { icon: Smartphone, color: 'text-linkup-cyan', title: 'App & device integrity', body: 'Firebase App Check and our One Device, One Account policy help stop bots, AI personas, and ban evasion.' },
   { icon: Flag, color: 'text-linkup-orange', title: 'Evidence-based moderation', body: 'Reports require screenshot or video proof for fair review. Hosts and moderators manage their rooms, and illegal activity is reported to authorities.' },
