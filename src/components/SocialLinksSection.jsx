@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Lock, Users } from 'lucide-react';
 import { FANCLUB, LINK_EXP_RULES, LINK_LEVELS, LINK_TYPES } from '../data/linkupData.js';
-import { SectionHeader, fmt } from './ui.jsx';
+import { LinkTokenIcon, SectionHeader, fmt } from './ui.jsx';
 
 function GiftArtwork({ gift }) {
   const [failed, setFailed] = useState(false);
@@ -72,7 +72,9 @@ function LinkExplorer() {
               <div key={g.name} className="rounded-xl bg-linkup-surface-light p-3 text-center">
                 <GiftArtwork gift={g} />
                 <p className="mt-1.5 text-xs font-semibold">{g.name}</p>
-                <p className="text-xs text-linkup-gold">🪙 {fmt(g.tokens)}</p>
+                <p className="mt-0.5 inline-flex items-center justify-center gap-1 text-xs text-linkup-gold">
+                  <LinkTokenIcon size={13} /> {fmt(g.tokens)}
+                </p>
                 <p className="text-[10px] text-linkup-muted">Tier {i + 1}</p>
               </div>
             ))}
@@ -137,12 +139,16 @@ function FanclubShowcase() {
         <div className="mt-6 grid grid-cols-2 gap-3">
           <div className="rounded-2xl bg-linkup-surface-light p-4">
             <p className="text-xs text-linkup-muted">Monthly · 30 days</p>
-            <p className="font-display text-2xl font-bold">🪙 {FANCLUB.monthly}</p>
+            <p className="mt-1 flex items-center gap-1.5 font-display text-2xl font-bold">
+              <LinkTokenIcon size={22} /> {FANCLUB.monthly}
+            </p>
           </div>
           <div className="relative rounded-2xl bg-gradient-to-br from-[#FF8FAB]/30 to-linkup-magenta/30 p-4">
             <span className="absolute right-2 top-2 rounded-full bg-linkup-magenta px-2 py-0.5 text-[10px] font-bold">Save 17%</span>
             <p className="text-xs text-linkup-muted">Yearly · 1 year</p>
-            <p className="font-display text-2xl font-bold">🪙 {FANCLUB.yearly}</p>
+            <p className="mt-1 flex items-center gap-1.5 font-display text-2xl font-bold">
+              <LinkTokenIcon size={22} /> {FANCLUB.yearly}
+            </p>
           </div>
         </div>
         <p className="mt-6 text-sm font-semibold">Fan tasks earn fan XP</p>

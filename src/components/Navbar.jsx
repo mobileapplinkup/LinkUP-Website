@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LogIn, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
-import { Logo, fmt } from './ui.jsx';
+import { DiamondIcon, LinkTokenIcon, Logo, fmt, fmtDiamonds } from './ui.jsx';
 
 const LINKS = [
   { href: '#features', label: 'Features' },
@@ -13,7 +13,7 @@ const LINKS = [
 ];
 
 export default function Navbar({ onDownload, onOpenAuth }) {
-  const { user, profile, tokens, signOut } = useAuth();
+  const { user, profile, tokens, diamonds, signOut } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -44,15 +44,22 @@ export default function Navbar({ onDownload, onOpenAuth }) {
         <div className="flex items-center gap-2">
           {user ? (
             <div className="hidden items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 sm:flex">
-              <span className="max-w-[110px] truncate text-xs font-semibold text-white">
+              <span className="max-w-[100px] truncate text-xs font-semibold text-white">
                 {profile?.name || user.displayName || user.email}
               </span>
               <a
                 href="#topup"
-                title="Click to top up tokens"
-                className="inline-flex items-center gap-1 rounded-lg bg-linkup-gold/15 px-2.5 py-0.5 text-xs font-bold text-linkup-gold transition hover:bg-linkup-gold/25"
+                title="LT Token balance — click to top up"
+                className="inline-flex items-center gap-1 rounded-lg bg-linkup-gold/15 px-2 py-0.5 text-xs font-bold text-linkup-gold transition hover:bg-linkup-gold/25"
               >
-                🪙 {fmt(tokens)} <span className="text-[10px] font-extrabold">+</span>
+                <LinkTokenIcon size={14} /> {fmt(tokens)} <span className="text-[10px] font-extrabold">+</span>
+              </a>
+              <a
+                href="#topup-diamonds"
+                title="Diamond balance — click to top up"
+                className="inline-flex items-center gap-1 rounded-lg bg-linkup-diamond/15 px-2 py-0.5 text-xs font-bold text-linkup-diamond transition hover:bg-linkup-diamond/25"
+              >
+                <DiamondIcon size={14} /> {fmtDiamonds(diamonds)} <span className="text-[10px] font-extrabold">+</span>
               </a>
               <button
                 onClick={signOut}
@@ -102,11 +109,16 @@ export default function Navbar({ onDownload, onOpenAuth }) {
                 <a
                   href="#topup"
                   onClick={() => setOpen(false)}
-                  className="btn-ghost flex-1 justify-between px-4 py-2.5 text-sm"
+                  className="btn-ghost flex-1 flex-wrap justify-between gap-2 px-3 py-2.5 text-sm"
                 >
-                  <span className="truncate">{profile?.name || user.email}</span>
-                  <span className="rounded-lg bg-linkup-gold/15 px-2 py-0.5 text-xs font-bold text-linkup-gold">
-                    🪙 {fmt(tokens)} +
+                  <span className="truncate font-semibold">{profile?.name || user.email}</span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-linkup-gold/15 px-2 py-0.5 text-xs font-bold text-linkup-gold">
+                      <LinkTokenIcon size={13} /> {fmt(tokens)} +
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-linkup-diamond/15 px-2 py-0.5 text-xs font-bold text-linkup-diamond">
+                      <DiamondIcon size={13} /> {fmtDiamonds(diamonds)} +
+                    </span>
                   </span>
                 </a>
                 <button

@@ -5,7 +5,7 @@ import {
   Send, Settings, Share2, Sparkles, SquarePen, Star, Trophy, User, UserPlus, Users, Video, X, Zap,
 } from 'lucide-react';
 import { APP_TABS, LANGUAGES, ROOM_TOPICS } from '../data/linkupData.js';
-import { Avatar, Phone, SectionHeader } from './ui.jsx';
+import { Avatar, LinkTokenIcon, Phone, SectionHeader } from './ui.jsx';
 
 const TAB_ICONS = { rooms: Mic, connect: Users, moments: Sparkles, messages: MessageCircle, profile: User };
 const NAV_LABELS = { messages: 'Messages', connect: 'Connect', moments: 'Moments', rooms: 'Voice', profile: 'Profile' };
@@ -149,8 +149,8 @@ function RoomsScreen() {
                   </span>
                 ))}
                 {r.entryFee && (
-                  <span className="ml-auto inline-flex items-center gap-0.5 rounded bg-gradient-to-r from-[#FF9800] to-[#FF5722] px-1.5 py-0.5 text-[7.5px] font-bold text-white">
-                    🪙 {r.entryFee}
+                  <span className="ml-auto inline-flex items-center gap-1 rounded bg-gradient-to-r from-[#FF9800] to-[#FF5722] px-1.5 py-0.5 text-[7.5px] font-bold text-white">
+                    <LinkTokenIcon size={10} /> {r.entryFee}
                   </span>
                 )}
               </div>
@@ -425,7 +425,9 @@ function MomentsScreen() {
               </div>
               <div className="flex h-14 flex-col items-center justify-center rounded-xl border border-linkup-gold/25 bg-linkup-surface text-[9px]">
                 <Lock size={13} className="mb-0.5 text-linkup-gold" />
-                Unlock exclusive post · 🪙 20
+                <span className="inline-flex items-center gap-1">
+                  Unlock exclusive post · <LinkTokenIcon size={11} /> 20
+                </span>
               </div>
             </div>
           </div>

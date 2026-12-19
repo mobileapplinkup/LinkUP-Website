@@ -67,4 +67,50 @@ export function Avatar({ seed = 0, size = 'h-10 w-10', ring = '' }) {
   );
 }
 
+/** Official circular orange-to-gold "LT" (Link Token) icon — mirrors lib/widgets/link_token_icon.dart. */
+export function LinkTokenIcon({ size = 18, className = '' }) {
+  const fontSize = Math.max(5.5, Math.min(24, Number((size * 0.42).toFixed(1))));
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex shrink-0 select-none items-center justify-center rounded-full font-display font-black leading-none text-white ${className}`}
+      style={{
+        width: size,
+        height: size,
+        fontSize,
+        background: 'linear-gradient(135deg, #FF8C42, #FFAA00)',
+        boxShadow: `0 0 ${Math.round(size * 0.28)}px rgba(255, 170, 0, 0.35)`,
+      }}
+    >
+      LT
+    </span>
+  );
+}
+
+/** Official circular blue-indigo Diamond badge — mirrors profile_screen.dart top bar. */
+export function DiamondIcon({ size = 18, className = '' }) {
+  const emojiSize = Math.max(8, Math.round(size * 0.54));
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex shrink-0 select-none items-center justify-center rounded-full leading-none ${className}`}
+      style={{
+        width: size,
+        height: size,
+        fontSize: emojiSize,
+        background: 'linear-gradient(135deg, #60A5FA, #818CF8)',
+        boxShadow: `0 0 ${Math.round(size * 0.28)}px rgba(96, 165, 250, 0.32)`,
+      }}
+    >
+      💎
+    </span>
+  );
+}
+
 export const fmt = (n) => n.toLocaleString('en-US');
+
+/** Format diamond balance cleanly without trailing zeros (mirrors Currency.formatDiamonds). */
+export const fmtDiamonds = (n) => {
+  const rounded = Math.round((Number(n) || 0) * 1000) / 1000;
+  return rounded.toLocaleString('en-US', { maximumFractionDigits: 3 });
+};

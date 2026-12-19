@@ -136,10 +136,30 @@ export const TOKEN_PACKAGES = [
 export const WEB_TOKEN_PACKAGES = [
   { id: 'linkup_web_tokens_55', usd: 1, tokens: 55, inAppTokens: 50 },
   { id: 'linkup_web_tokens_275', usd: 5, tokens: 275, inAppTokens: 250 },
-  { id: 'linkup_web_tokens_556', usd: 10, tokens: 556, inAppTokens: 505 },
+  { id: 'linkup_web_tokens_556', usd: 10, tokens: 556, inAppTokens: 505, popular: true },
   { id: 'linkup_web_tokens_1430', usd: 25, tokens: 1430, inAppTokens: 1300 },
   { id: 'linkup_web_tokens_3025', usd: 50, tokens: 3025, inAppTokens: 2750 },
   { id: 'linkup_web_tokens_6600', usd: 100, tokens: 6600, inAppTokens: 6000 },
+];
+
+// functions/src/catalog/products.js → DIAMOND_PACKAGES (in-app Paid Diamonds)
+export const DIAMOND_PACKAGES = [
+  { usd: 5, diamonds: 40 },
+  { usd: 25, diamonds: 200 },
+  { usd: 50, diamonds: 400 },
+  { usd: 125, diamonds: 1100 },
+  { usd: 250, diamonds: 2200 },
+  { usd: 500, diamonds: 4500 },
+];
+
+// Web Paid Diamond packages sold via Stripe Checkout (+10% extra Diamonds vs. in-app)
+export const WEB_DIAMOND_PACKAGES = [
+  { id: 'linkup_web_diamonds_44', usd: 5, diamonds: 44, inAppDiamonds: 40 },
+  { id: 'linkup_web_diamonds_220', usd: 25, diamonds: 220, inAppDiamonds: 200 },
+  { id: 'linkup_web_diamonds_440', usd: 50, diamonds: 440, inAppDiamonds: 400, popular: true },
+  { id: 'linkup_web_diamonds_1210', usd: 125, diamonds: 1210, inAppDiamonds: 1100 },
+  { id: 'linkup_web_diamonds_2420', usd: 250, diamonds: 2420, inAppDiamonds: 2200 },
+  { id: 'linkup_web_diamonds_4950', usd: 500, diamonds: 4950, inAppDiamonds: 4500 },
 ];
 
 // lib/models/gift_subscription.dart → GiftPassData._planMeta

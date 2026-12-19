@@ -3,7 +3,7 @@ import { Crown, Gem, Mic2, ShoppingBag, Ticket, Package, TrendingUp } from 'luci
 import {
   DIAMOND_RATES, GIFT_LEVEL_TIERS, GIFT_PASSES, GOODIE_BAGS, TREASURE_CHESTS, roomHoursForLevel,
 } from '../data/linkupData.js';
-import { SectionHeader, fmt } from './ui.jsx';
+import { LinkTokenIcon, SectionHeader, fmt } from './ui.jsx';
 
 function Toggle({ checked, onChange, disabled, label, sub }) {
   return (
@@ -46,7 +46,9 @@ function DiamondCalculator() {
         <div className="mt-6">
           <div className="mb-2 flex items-baseline justify-between">
             <label htmlFor="tokens" className="text-sm font-semibold">Gift tokens received</label>
-            <span className="font-display text-lg font-bold text-linkup-gold">🪙 {fmt(tokens)}</span>
+            <span className="inline-flex items-center gap-1.5 font-display text-lg font-bold text-linkup-gold">
+              <LinkTokenIcon size={18} /> {fmt(tokens)}
+            </span>
           </div>
           <input id="tokens" type="range" min={0} max={100000} step={500} value={tokens} onChange={(e) => setTokens(Number(e.target.value))} className="slider w-full" />
           <div className="mt-1 flex justify-between text-[11px] text-linkup-muted"><span>0</span><span>100,000</span></div>
@@ -113,7 +115,9 @@ function GiftingShowcase() {
               <div key={t.name} className="rounded-2xl bg-linkup-surface-light p-5 text-center">
                 <p className="text-5xl">{t.emoji}</p>
                 <p className="mt-3 font-display font-bold">{t.name}</p>
-                <p className="mt-1 text-lg font-bold text-linkup-gold">🪙 {fmt(t.tokens)}</p>
+                <p className="mt-1 inline-flex items-center justify-center gap-1.5 text-lg font-bold text-linkup-gold">
+                  <LinkTokenIcon size={17} /> {fmt(t.tokens)}
+                </p>
                 <p className="text-xs text-linkup-muted">Shared with up to {t.people} people</p>
               </div>
             ))}
@@ -145,7 +149,9 @@ function GiftingShowcase() {
             {TREASURE_CHESTS.map((c) => (
               <div key={c.key} className="rounded-2xl bg-linkup-surface-light p-5" style={{ boxShadow: `inset 0 0 0 1px ${c.color}40` }}>
                 <p className="font-display text-xl font-bold" style={{ color: c.color }}>{c.name}</p>
-                <p className="mt-1 text-lg font-bold text-linkup-gold">🪙 {fmt(c.tokens)}</p>
+                <p className="mt-1 inline-flex items-center gap-1.5 text-lg font-bold text-linkup-gold">
+                  <LinkTokenIcon size={17} /> {fmt(c.tokens)}
+                </p>
                 <ul className="mt-4 grid grid-cols-2 gap-1.5 text-sm text-white/80">
                   {c.rewards.map((r) => <li key={r}>{r}</li>)}
                 </ul>

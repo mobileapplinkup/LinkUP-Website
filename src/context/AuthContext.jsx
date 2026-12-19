@@ -16,6 +16,8 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [tokens, setTokens] = useState(0);
+  const [earnedDiamonds, setEarnedDiamonds] = useState(0);
+  const [paidDiamonds, setPaidDiamonds] = useState(0);
   const [loading, setLoading] = useState(isFirebaseConfigured);
 
   useEffect(() => {
@@ -35,6 +37,8 @@ export function AuthProvider({ children }) {
       if (!fbUser) {
         setProfile(null);
         setTokens(0);
+        setEarnedDiamonds(0);
+        setPaidDiamonds(0);
         setLoading(false);
         return;
       }
@@ -47,8 +51,23 @@ export function AuthProvider({ children }) {
         );
         unsubWallet = onSnapshot(
           doc(db, 'wallets', fbUser.uid),
-          (snap) => setTokens(snap.exists() ? Number(snap.data()?.tokens) || 0 : 0),
-          () => setTokens(0),
+          (snap) => {
+            if (!snap.exists()) {
+              setTokens(0);
+              setEarnedDiamonds(0);
+              setPaidDiamonds(0);
+              return;
+            }
+            const data = snap.data() || {};
+            setTokens(Number(data.tokens) || 0);
+            setEarnedDiamonds(Math.round((Number(data.diamonds) || 0) * 1000) / 1000);
+            setPaidDiamonds(Math.round((Number(data.paidDiamonds) || 0) * 1000) / 1000);
+          },
+          () => {
+            setTokens(0);
+            setEarnedDiamonds(0);
+            setPaidDiamonds(0);
+          },
         );
       }
       setLoading(false);
@@ -91,12 +110,17 @@ export function AuthProvider({ children }) {
     await firebaseSignOut(auth);
   }, []);
 
+  const diamonds = Math.round((earnedDiamonds + paidDiamonds) * 1000) / 1000;
+
   return (
     <AuthContext.Provider
       value={{
         user,
         profile,
         tokens,
+        diamonds,
+        earnedDiamonds,
+        paidDiamonds,
         loading,
         isFirebaseConfigured,
         signInWithEmail,
