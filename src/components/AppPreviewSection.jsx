@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import {
-  AudioLines, Backpack, BarChart2, Bell, Bookmark, BookOpen, Check, ChevronDown, ChevronRight, Copy, Eye, Gift,
-  Heart, Lock, MapPin, MessageCircle, Mic, Minus, MoreHorizontal, Pause, Play, Plus, Radio, Repeat2, Rocket, Search,
-  Send, Settings, Share2, Sparkles, SquarePen, Star, Trophy, User, UserPlus, Users, Video, X, Zap,
+  AudioLines, Backpack, BarChart2, Bell, Bookmark, BookOpen, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Eye, Gift,
+  Globe, Heart, Lock, MapPin, MessageCircle, Mic, Minus, MoreHorizontal, Navigation, Pause, Play, Plus, Radio, Repeat2,
+  Rocket, Search, Send, Settings, Share2, SlidersHorizontal, Sparkles, SquarePen, Star, Trophy, User, UserPlus, Users, Video, X, Zap,
 } from 'lucide-react';
 import { APP_TABS, LANGUAGES, ROOM_TOPICS } from '../data/linkupData.js';
 import { Avatar, LinkTokenIcon, Phone, SectionHeader } from './ui.jsx';
 
 const TAB_ICONS = { rooms: Mic, connect: Users, moments: Sparkles, messages: MessageCircle, profile: User };
-const NAV_LABELS = { messages: 'Messages', connect: 'LINK', moments: 'Moments', rooms: 'Voice', profile: 'Profile' };
+const NAV_LABELS = { messages: 'Messages', connect: 'LINK', moments: 'Moments', rooms: 'Rooms', profile: 'Profile' };
 
 function ScreenShell({ children }) {
   return (
@@ -192,73 +192,156 @@ function RoomsScreen() {
   );
 }
 
-/** Mirrors connect_screen.dart + date_card_widget.dart + bio_preview_widget.dart */
+/** Mirrors redesigned connect_screen.dart + date_card_widget.dart + bio_preview_widget.dart (12fea8c) */
 function ConnectScreen() {
+  const [localOnly, setLocalOnly] = useState(false);
+  const [gender, setGender] = useState('All');
+  const [photoIdx, setPhotoIdx] = useState(0);
+
+  const photoGradients = [
+    'radial-gradient(circle at 50% 28%, rgba(255,60,172,0.55), rgba(124,58,237,0.45) 45%, #0A0A18 92%)',
+    'radial-gradient(circle at 35% 30%, rgba(0,212,255,0.55), rgba(30,144,255,0.42) 45%, #0A0A18 92%)',
+    'radial-gradient(circle at 65% 26%, rgba(255,140,66,0.52), rgba(255,60,172,0.42) 45%, #0A0A18 92%)',
+  ];
+
   return (
     <ScreenShell>
-      {/* Top filter bar: Location ▾ | All Male Female | 🚀 Profile Boost */}
-      <div className="flex items-center gap-1 overflow-hidden px-3 pb-2 pt-1 text-[8.5px]">
-        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-2xl border border-linkup-surface bg-linkup-surface-light px-2 py-1 text-white">
-          Location <ChevronDown size={9} />
-        </span>
-        <span className="h-3.5 w-px shrink-0 bg-linkup-surface-light" />
-        <span className="shrink-0 rounded-2xl bg-linkup-purple px-2 py-1 font-bold text-white">All</span>
-        <span className="shrink-0 rounded-2xl bg-linkup-surface-light px-1.5 py-1 text-white/70">Male</span>
-        <span className="shrink-0 rounded-2xl bg-linkup-surface-light px-1.5 py-1 text-white/70">Female</span>
-        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-2xl bg-gradient-to-r from-linkup-purple to-linkup-purple-light px-2 py-1 font-semibold text-white">
-          🚀 Boost
-        </span>
-      </div>
-
-      {/* Rounded DateCardWidget */}
-      <div className="mx-3 flex h-[418px] flex-col overflow-hidden rounded-3xl bg-linkup-surface shadow-lg">
-        {/* Top 58% Photo area */}
-        <div className="relative flex-[58] bg-gradient-to-br from-[#1E90FF] via-[#7C3AED] to-[#FF3CAC]">
-          {/* Photo indicator pills */}
-          <div className="absolute inset-x-0 top-2.5 flex justify-center gap-1">
-            <span className="h-1.5 w-5 rounded-full bg-white" />
-            <span className="h-1.5 w-1.5 rounded-full bg-white/50" />
-            <span className="h-1.5 w-1.5 rounded-full bg-white/50" />
-          </div>
-          {/* Identity verification badge */}
-          <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-md bg-linkup-blue text-white">
-            <Check size={11} strokeWidth={3} />
-          </span>
-          {/* Center avatar */}
-          <div className="flex h-full items-center justify-center pb-8">
-            <Avatar seed={5} size="h-20 w-20" ring="ring-4 ring-white/25" />
-          </div>
-          {/* Gradient fade into card surface */}
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-linkup-surface via-linkup-surface/80 to-transparent" />
-          {/* Floating Pass (red border/X) & Heart action buttons */}
-          <div className="absolute inset-x-0 bottom-2.5 flex justify-center gap-5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-linkup-error/50 bg-linkup-surface-light text-linkup-error shadow">
-              <X size={18} strokeWidth={2.5} />
+      <div className="flex h-full flex-col px-3 pt-0.5">
+        {/* Top Row: Bold LINK title + Profile Boost bolt + LINK Settings tune */}
+        <div className="flex items-center justify-between pb-2">
+          <span className="font-display text-lg font-extrabold tracking-[0.12em] text-white">LINK</span>
+          <div className="flex items-center gap-1.5">
+            <span
+              title="Profile Boost"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E040FB]/40 bg-[#E040FB]/15 text-[#E040FB]"
+            >
+              <Zap size={13} />
             </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-linkup-magenta to-linkup-orange shadow-lg shadow-linkup-magenta/40">
-              <Heart size={17} className="fill-white text-white" />
+            <span
+              title="LINK Settings"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-white"
+            >
+              <SlidersHorizontal size={12} />
             </span>
           </div>
         </div>
 
-        {/* Bottom 42% BioPreviewWidget */}
-        <div className="flex flex-[42] flex-col justify-between px-3 pb-3 pt-1">
-          <div>
-            <div className="flex items-center justify-between gap-1">
-              <div className="flex items-center gap-1">
-                <span className="font-display text-sm font-bold">Sana</span>
-                <span className="text-xs text-white/90">24</span>
-                <span className="text-[10px] text-linkup-muted">♀</span>
-                <span className="rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1.5 py-[1px] text-[7px] font-bold italic">
-                  VIP-X
-                </span>
-              </div>
-              <span className="flex items-center gap-1 text-[8.5px] text-linkup-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-linkup-success" /> Active now
+        {/* Filter Row: Range Pill (Global / Local · 50 km) + Segmented Gender Capsule */}
+        <div className="mb-2 flex items-center gap-1.5 text-[8.5px]">
+          <button
+            type="button"
+            onClick={() => setLocalOnly((v) => !v)}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 font-semibold transition ${
+              localOnly
+                ? 'border-[#10B981]/50 bg-[#10B981]/20 text-[#34D399]'
+                : 'border-white/10 bg-white/[0.06] text-white'
+            }`}
+          >
+            {localOnly ? <Navigation size={10} /> : <Globe size={10} className="text-white/75" />}
+            <span>{localOnly ? '50 km' : 'Global'}</span>
+            <ChevronDown size={9} className="text-white/60" />
+          </button>
+
+          <div className="flex flex-1 items-center justify-between rounded-full border border-white/10 bg-white/[0.06] p-0.5">
+            {['All', 'Male', 'Female'].map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setGender(g)}
+                className={`flex-1 rounded-full py-0.5 text-center transition ${
+                  gender === g ? 'bg-linkup-purple font-bold text-white' : 'text-white/60 hover:text-white'
+                }`}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Full-bleed Editorial DateCardWidget */}
+        <div
+          className="relative mb-2 flex-1 overflow-hidden rounded-[22px] border border-white/10 bg-[#101022] shadow-xl"
+          style={{ background: photoGradients[photoIdx] }}
+        >
+          {/* Tap-left / tap-right photo stepping zones */}
+          <div className="absolute inset-x-0 bottom-40 top-0 z-10 grid grid-cols-2">
+            <button
+              type="button"
+              aria-label="Previous photo"
+              onClick={() => setPhotoIdx((i) => Math.max(0, i - 1))}
+              className="h-full w-full"
+            />
+            <button
+              type="button"
+              aria-label="Next photo"
+              onClick={() => setPhotoIdx((i) => Math.min(photoGradients.length - 1, i + 1))}
+              className="h-full w-full"
+            />
+          </div>
+
+          {/* Story-style segmented photo progress bar */}
+          <div className="pointer-events-none absolute inset-x-3 top-2.5 z-20 flex gap-1">
+            {photoGradients.map((_, idx) => (
+              <span
+                key={idx}
+                className={`h-[2.5px] flex-1 rounded-full transition ${
+                  idx === photoIdx ? 'bg-white' : 'bg-white/30'
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Top-right live presence & verification cluster */}
+          <div className="pointer-events-none absolute right-2.5 top-5 z-20 flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-full border border-linkup-success/50 bg-black/45 px-2 py-0.5 text-[8px] font-semibold text-white backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-linkup-success" />
+              Online
+            </span>
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-linkup-blue text-white shadow shadow-linkup-blue/40">
+              <Check size={10} strokeWidth={3} />
+            </span>
+          </div>
+
+          {/* Center avatar visual */}
+          <div className="pointer-events-none flex h-[56%] items-center justify-center pt-4">
+            <Avatar seed={5} size="h-24 w-24" ring="ring-4 ring-white/25" />
+          </div>
+
+          {/* Cinematic bottom scrim */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[66%]"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(10,10,24,0) 0%, rgba(10,10,24,0.62) 34%, rgba(10,10,24,0.94) 72%, #0A0A18 100%)',
+            }}
+          />
+
+          {/* Bottom Editorial BioPreviewWidget + Sculpted 3-Button Action Dock */}
+          <div className="absolute inset-x-3 bottom-3 z-20">
+            {/* Name + Color-coded Gender/Age Pill + VIP-X badge */}
+            <div className="flex items-center gap-1.5">
+              <span className="font-display text-base font-bold leading-none text-white">Sana</span>
+              <span className="inline-flex items-center gap-0.5 rounded-full border border-[#FF5CA8]/50 bg-[#FF5CA8]/20 px-1.5 py-0.5 text-[8px] font-bold text-white">
+                <span className="text-[#FF5CA8]">♀</span> 24
+              </span>
+              <span className="rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1.5 py-[1px] text-[6.5px] font-bold italic text-white">
+                VIP-X
               </span>
             </div>
-            <p className="text-[9.5px] font-medium text-linkup-blue">@sana.design</p>
-            <div className="mt-1.5 flex items-center justify-between text-[8.5px]">
+
+            {/* Frosted Country Flag Pill + Occupation Pill */}
+            <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[8px]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2 py-0.5 font-semibold text-white">
+                🇯🇵 Osaka, Japan
+              </span>
+              <span className="rounded-full border border-white/10 bg-white/10 px-2 py-0.5 text-white/90">
+                Product Designer
+              </span>
+            </div>
+
+            {/* Language fluency strip */}
+            <div className="mt-1.5 flex items-center justify-between text-[8px] text-white/90">
               <span>🇯🇵 Native · 🇺🇸 English</span>
               <span className="flex gap-0.5">
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -266,16 +349,24 @@ function ConnectScreen() {
                 ))}
               </span>
             </div>
-            <p className="mt-1.5 text-[9.5px] text-white/90">🌍 Japan</p>
-          </div>
 
-          <div className="mt-1.5 flex items-end justify-between gap-2">
-            <p className="line-clamp-2 flex-1 text-[8.5px] leading-snug text-linkup-muted">
+            {/* 2-line bio */}
+            <p className="mt-1.5 line-clamp-2 text-[8.5px] leading-snug text-white/80">
               Product designer in Osaka looking for language partners, travel stories &amp; genuine connections.
             </p>
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-linkup-purple text-white shadow">
-              <Plus size={14} />
-            </span>
+
+            {/* Sculpted Action Dock: Pass (✕) · Expand (⌃) · Heart (♥) */}
+            <div className="mt-2.5 flex items-center justify-center gap-3.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-[#FF6B81]">
+                <X size={17} strokeWidth={2.5} />
+              </span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/90">
+                <ChevronUp size={16} />
+              </span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#FF3CAC] to-[#7C3AED] text-white shadow-lg shadow-[#FF3CAC]/40">
+                <Heart size={16} className="fill-white text-white" />
+              </span>
+            </div>
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ export const FAQS = [
   },
   {
     q: 'How does LINK Connections work for meeting people locally and worldwide?',
-    a: 'LINK Connections lets you discover language partners and new friends nearby in your city or internationally worldwide, with Location and Gender filters, native and learning languages (1–5 fluency), MBTI, zodiac, interests, and Profile Boosts. LINK Connections is strictly for real people only (no AI personas or bots), and mutual likes connect you straight into Direct Messages.',
+    a: 'LINK Connections (available to VIP-X members with a completed profile and photo gallery) lets you explore full-bleed editorial profile cards globally right away — or switch to Local km-range discovery by enabling Location Services. Filter by Global/Local range and Gender, view 19 languages (1–5 fluency), MBTI, zodiac, and occupation, boost your profile, and connect straight into Direct Messages on mutual likes. Strictly for real people only (no AI personas or bots).',
   },
   {
     q: 'How does language learning and AI translation work?',

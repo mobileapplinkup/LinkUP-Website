@@ -23,11 +23,12 @@
 - Includes one-tap Copy Full Setup, stream key reset & automatic revocation on room end, transparent token-protected OBS Browser Source overlays (Combined Chat + Gift Alerts, Live Chat Feed Only, Gift & Goodie Bag Alerts Only; private whispers never exposed), and echo-free Mobile Companion Mode for live chat, moderation, Goodie Bags, and AI Live Captions.
 - Real-time chat, live gifting, viewer lists, Host Fanclubs, and VIP-X Saved Live Streams (7-day private replays, Clip Editor to Moments/Shorts, and download to device).
 
-### 3. LINK Connections (Local & International Discovery)
-- Meet language partners and new friends locally (Nearby / City) or internationally across cultures.
+### 3. LINK Connections (Global & Local Discovery)
+- Redesigned full-bleed editorial LINK profile cards with story-style multi-photo navigation, country flag & occupation pills, color-coded gender/age capsules, and Pass / Expand / Heart action dock (VIP-X exclusive with completed profile).
+- Global discovery works immediately without Location Services; Location Services is only required when switching to Local km-range discovery.
 - Strictly for real people only — AI personas, bots, and fabricated identities are prohibited.
 - Rich profiles featuring native and learning languages (1–5 fluency scale), MBTI, zodiac sign, blood type, occupation, hobbies, and places visited.
-- Location and gender filters, Profile Boosts, VIP-X priority discovery, Hearts (see who liked your profile), and VIP-X Lifetime LinkUP Gradient profile name.
+- Global/Local range and gender filters, Profile Boosts, VIP-X priority discovery, Hearts (see who liked your profile), and VIP-X Lifetime LinkUP Gradient profile name.
 
 ### 4. Language Learning & Exchange (19 Languages + AI Translation)
 - Supports 19 profile languages: English, Japanese, Spanish, French, German, Korean, Chinese (Simplified), Chinese (Traditional), Portuguese, Arabic, Russian, Italian, Hindi, Thai, Vietnamese, Turkish, Indonesian, Dutch, and Swedish.
