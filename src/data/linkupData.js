@@ -39,48 +39,9 @@ export const LANGUAGES = [
   'Indonesian', 'Dutch', 'Swedish',
 ];
 
-// lib/screens/main_shell.dart — the 5 bottom-nav tabs
+// lib/screens/main_shell.dart + bottom_nav_bar.dart — exact 5 bottom-nav tabs in order:
+// Messages → Rooms → Moments → LINK → Profile
 export const APP_TABS = [
-  {
-    id: 'rooms',
-    title: 'Voice & Live Rooms',
-    short: 'Rooms',
-    blurb: 'Host or join live voice and video rooms with 2 host seats and 8 guest seats, or go live from PC via Enhanced OBS Broadcasting for Gamers & VTubers.',
-    points: [
-      '2 host + 8 guest seats on every stage',
-      'Voice, Mobile Live & Enhanced OBS Desktop Streaming',
-      '16:9 PC Gaming & 9:16 Vertical VTuber modes',
-      'AI live captions while people speak',
-      'Room Boosts & floating mini-window on Android',
-      'Moderator tools, room levels, and room menus',
-    ],
-  },
-  {
-    id: 'connect',
-    title: 'LINK Connections',
-    short: 'LINK',
-    blurb: 'Explore full-bleed editorial LINK cards to meet language partners and new friends globally — or switch to Local discovery with Location Services. Exclusive to VIP-X members with completed profiles.',
-    points: [
-      'Full-bleed story-style multi-photo LINK cards',
-      'Global discovery out of the box (Location only needed for Local km range)',
-      '19 languages with 1–5 fluency levels & country flag pills',
-      'MBTI, zodiac, occupation, places visited & extended profiles',
-      'Segmented Gender filters, Profile Boosts & Pass / Expand / Heart dock',
-      'VIP-X exclusive · Real people only (strict anti-bot & anti-AI policy)',
-    ],
-  },
-  {
-    id: 'moments',
-    title: 'Moments & Shorts',
-    short: 'Moments',
-    blurb: 'Share photos, thoughts, and short videos. Scroll the For You feed, follow people you like, and send gifts on posts.',
-    points: [
-      'For You and Following feeds',
-      'Vertical Shorts video player',
-      'Long posts up to 20,000 chars & Pay-to-Unlock (VIP)',
-      'Gifts, comments & clip highlights from Saved Streams',
-    ],
-  },
   {
     id: 'messages',
     title: 'Messages & AI Translation',
@@ -96,17 +57,59 @@ export const APP_TABS = [
     ],
   },
   {
+    id: 'rooms',
+    title: 'Voice & Live Rooms',
+    short: 'Rooms',
+    blurb: 'Host or join live voice and video rooms with 2 host seats and 8 guest seats, or go live from PC via Enhanced OBS Broadcasting for Gamers & VTubers.',
+    points: [
+      '2 host + 8 guest seats on every stage',
+      'Voice, Mobile Live & Enhanced OBS Desktop Streaming',
+      '16:9 PC Gaming & 9:16 Vertical VTuber modes',
+      'AI live captions while people speak',
+      'Room Boosts & floating mini-window on Android',
+      'Moderator tools, room levels, and room menus',
+    ],
+  },
+  {
+    id: 'moments',
+    title: 'Moments, Stories & Shorts',
+    short: 'Moments',
+    blurb: 'Share 24-hour Stories, permanent profile Storyboards, photo/text Moments, and vertical Shorts. Scroll For You, Following, and Subscribed feeds and send gifts on posts.',
+    points: [
+      'Collapsible 24-hour Stories ring strip & Storyboards',
+      'For You, Following & Subscribed feeds',
+      'Full-screen vertical Shorts video player',
+      'Long posts up to 20,000 chars & Pay-to-Unlock (VIP)',
+      'Gifts, comments & clip highlights from Saved Streams',
+      'Boost Center & Moments/Shorts leaderboards',
+    ],
+  },
+  {
+    id: 'connect',
+    title: 'LINK Connections',
+    short: 'LINK',
+    blurb: 'Explore Blue-Purple-Pink gradient LINK cards to meet language partners and new friends globally, locally, or across up to 5 chosen countries. Exclusive to VIP-X members with completed profiles.',
+    points: [
+      'Blue-Purple-Pink gradient LINK cards with up to 6 photos',
+      'Global, Local (km range) & LINK Country Filter (up to 5 countries)',
+      '19 languages with 1–5 fluency levels & country flag pills',
+      'Inline expandable About Me (MBTI, zodiac, hobbies & more)',
+      'Segmented Gender filters, Profile Boosts & Pass / Expand / Heart dock',
+      'VIP-X exclusive · Real people only (strict anti-bot & anti-AI policy)',
+    ],
+  },
+  {
     id: 'profile',
     title: 'Profile & Effects',
     short: 'Profile',
-    blurb: 'Make your profile stand out with animated avatar frames, entrance effects, chat bubbles, and a gift wall.',
+    blurb: 'Make your profile stand out with Storyboards, GIF avatars, animated avatar frames, entrance effects, chat bubbles, and a gift wall.',
     points: [
-      'Animated avatar frames and entrance effects',
-      'Custom chat bubbles & LinkUP Gradient Name (VIP-X Lifetime)',
-      'Backpack inventory and gift wall',
-      'Gift level and room level badges',
+      'Permanent Storyboards (1 Free · 5 VIP · 10 VIP-X)',
+      'Animated GIF Profile Picture (VIP-X) & avatar frames',
+      'Custom chat bubbles & Gradient Profile Name (VIP-X Lifetime)',
+      'Backpack inventory, Shop & gift wall',
       'Saved Live Streams — watch, clip & download (VIP-X)',
-      'Profile visitors (VIP) & who liked you (VIP-X)',
+      'Profile visitors (VIP) & LINKed Hearts (VIP-X)',
     ],
   },
 ];

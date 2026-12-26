@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  AudioLines, Backpack, BarChart2, Bell, Bookmark, BookOpen, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Eye, Gift,
+  AudioLines, Backpack, BarChart2, Bell, Bookmark, BookOpen, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Eye, Flag, Gift,
   Globe, Heart, Lock, MapPin, MessageCircle, Mic, Minus, MoreHorizontal, Navigation, Pause, Play, Plus, Radio, Repeat2,
   Rocket, Search, Send, Settings, Share2, SlidersHorizontal, Sparkles, SquarePen, Star, Trophy, User, UserPlus, Users, Video, X, Zap,
 } from 'lucide-react';
@@ -87,15 +87,15 @@ function RoomsScreen() {
   ];
   return (
     <ScreenShell>
-      {/* Top bar: Voice | Live | Goodie Bag ... Trophy + Create Room Mic */}
+      {/* Top bar: Voice | Live ... Trophy + Create Room Mic (AppConstants.roomTypes) */}
       <div className="flex items-center justify-between px-3 pb-1.5 pt-1">
-        <div className="flex items-center gap-2.5">
-          {['Voice', 'Live', 'Goodie Bag'].map((t) => (
+        <div className="flex items-center gap-3">
+          {['Voice', 'Live'].map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setRoomTab(t)}
-              className={`font-display text-[12px] transition ${
+              className={`font-display text-[13px] transition ${
                 roomTab === t ? 'font-bold text-white' : 'text-linkup-muted hover:text-white/80'
               }`}
             >
@@ -113,9 +113,9 @@ function RoomsScreen() {
         </div>
       </div>
 
-      {/* Filter chips: All, Goodie Bag, English, Japanese, Creators, Friends */}
+      {/* Filter chips: All, Goodie Bag, English, Creators, Friends, Following */}
       <div className="flex gap-1 overflow-hidden px-3 pb-2 text-[9px]">
-        {['All', 'Goodie Bag', 'English', 'Creators', 'Friends'].map((f, i) => (
+        {['All', 'Goodie Bag', 'English', 'Creators', 'Friends', 'Following'].map((f, i) => (
           <span
             key={f}
             className={`shrink-0 rounded-2xl px-2 py-1 ${i === 0 ? 'bg-linkup-surface font-semibold text-white' : 'text-linkup-muted'}`}
@@ -192,23 +192,27 @@ function RoomsScreen() {
   );
 }
 
-/** Mirrors redesigned connect_screen.dart + date_card_widget.dart + bio_preview_widget.dart (12fea8c) */
+/** Mirrors redesigned connect_screen.dart + date_card_widget.dart + bio_preview_widget.dart */
 function ConnectScreen() {
-  const [localOnly, setLocalOnly] = useState(false);
+  const [rangeMode, setRangeMode] = useState('global'); // 'global' | 'local' | 'countries'
   const [gender, setGender] = useState('All');
   const [photoIdx, setPhotoIdx] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+
+  const cycleRange = () =>
+    setRangeMode((m) => (m === 'global' ? 'local' : m === 'local' ? 'countries' : 'global'));
 
   const photoGradients = [
-    'radial-gradient(circle at 50% 28%, rgba(255,60,172,0.55), rgba(124,58,237,0.45) 45%, #0A0A18 92%)',
-    'radial-gradient(circle at 35% 30%, rgba(0,212,255,0.55), rgba(30,144,255,0.42) 45%, #0A0A18 92%)',
-    'radial-gradient(circle at 65% 26%, rgba(255,140,66,0.52), rgba(255,60,172,0.42) 45%, #0A0A18 92%)',
+    'radial-gradient(circle at 50% 34%, rgba(255,60,172,0.58), rgba(124,58,237,0.48) 52%, #1A1038 95%)',
+    'radial-gradient(circle at 38% 36%, rgba(0,212,255,0.58), rgba(30,144,255,0.45) 52%, #1A1038 95%)',
+    'radial-gradient(circle at 64% 32%, rgba(255,140,66,0.54), rgba(255,60,172,0.44) 52%, #1A1038 95%)',
   ];
 
   return (
     <ScreenShell>
       <div className="flex h-full flex-col px-3 pt-0.5">
         {/* Top Row: Bold LINK title + Profile Boost bolt + LINK Settings tune */}
-        <div className="flex items-center justify-between pb-2">
+        <div className="flex items-center justify-between pb-1.5">
           <span className="font-display text-lg font-extrabold tracking-[0.12em] text-white">LINK</span>
           <div className="flex items-center gap-1.5">
             <span
@@ -226,19 +230,28 @@ function ConnectScreen() {
           </div>
         </div>
 
-        {/* Filter Row: Range Pill (Global / Local · 50 km) + Segmented Gender Capsule */}
+        {/* Filter Row: Range Pill (Global / 50 km / Multi Countries) + Segmented Gender Capsule */}
         <div className="mb-2 flex items-center gap-1.5 text-[8.5px]">
           <button
             type="button"
-            onClick={() => setLocalOnly((v) => !v)}
+            onClick={cycleRange}
+            title="Cycle Global / Local / Multi-Country filter"
             className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 font-semibold transition ${
-              localOnly
+              rangeMode === 'local'
                 ? 'border-[#10B981]/50 bg-[#10B981]/20 text-[#34D399]'
-                : 'border-white/10 bg-white/[0.06] text-white'
+                : rangeMode === 'countries'
+                  ? 'border-linkup-purple/55 bg-linkup-purple/20 text-linkup-purple-light'
+                  : 'border-white/10 bg-white/[0.06] text-white'
             }`}
           >
-            {localOnly ? <Navigation size={10} /> : <Globe size={10} className="text-white/75" />}
-            <span>{localOnly ? '50 km' : 'Global'}</span>
+            {rangeMode === 'local' ? (
+              <Navigation size={10} />
+            ) : rangeMode === 'countries' ? (
+              <Flag size={10} />
+            ) : (
+              <Globe size={10} className="text-white/75" />
+            )}
+            <span>{rangeMode === 'local' ? '50 km' : rangeMode === 'countries' ? 'Multi' : 'Global'}</span>
             <ChevronDown size={9} className="text-white/60" />
           </button>
 
@@ -258,114 +271,151 @@ function ConnectScreen() {
           </div>
         </div>
 
-        {/* Full-bleed Editorial DateCardWidget */}
-        <div
-          className="relative mb-2 flex-1 overflow-hidden rounded-[22px] border border-white/10 bg-[#101022] shadow-xl"
-          style={{ background: photoGradients[photoIdx] }}
-        >
-          {/* Tap-left / tap-right photo stepping zones */}
-          <div className="absolute inset-x-0 bottom-40 top-0 z-10 grid grid-cols-2">
-            <button
-              type="button"
-              aria-label="Previous photo"
-              onClick={() => setPhotoIdx((i) => Math.max(0, i - 1))}
-              className="h-full w-full"
-            />
-            <button
-              type="button"
-              aria-label="Next photo"
-              onClick={() => setPhotoIdx((i) => Math.min(photoGradients.length - 1, i + 1))}
-              className="h-full w-full"
-            />
-          </div>
+        {/* LINK Blue-Purple-Pink Gradient Framed DateCardWidget */}
+        <div className="mb-1.5 flex-1 rounded-[22px] bg-gradient-to-br from-linkup-blue via-linkup-purple to-linkup-magenta p-[2px] shadow-lg shadow-linkup-purple/30">
+          <div className="flex h-full flex-col overflow-hidden rounded-[20px] bg-gradient-to-b from-[#1A1038] via-[#0E0D20] to-[#0A0A18]">
+            {/* 1. Top Photo Carousel Section */}
+            <div
+              className={`relative shrink-0 overflow-hidden transition-all ${expanded ? 'h-[36%]' : 'h-[47%]'}`}
+              style={{ background: photoGradients[photoIdx] }}
+            >
+              {/* Tap-left / tap-right photo stepping zones */}
+              <div className="absolute inset-0 z-10 grid grid-cols-2">
+                <button
+                  type="button"
+                  aria-label="Previous photo"
+                  onClick={() => setPhotoIdx((i) => Math.max(0, i - 1))}
+                  className="h-full w-full"
+                />
+                <button
+                  type="button"
+                  aria-label="Next photo"
+                  onClick={() => setPhotoIdx((i) => Math.min(photoGradients.length - 1, i + 1))}
+                  className="h-full w-full"
+                />
+              </div>
 
-          {/* Story-style segmented photo progress bar */}
-          <div className="pointer-events-none absolute inset-x-3 top-2.5 z-20 flex gap-1">
-            {photoGradients.map((_, idx) => (
-              <span
-                key={idx}
-                className={`h-[2.5px] flex-1 rounded-full transition ${
-                  idx === photoIdx ? 'bg-white' : 'bg-white/30'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Top-right live presence & verification cluster */}
-          <div className="pointer-events-none absolute right-2.5 top-5 z-20 flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full border border-linkup-success/50 bg-black/45 px-2 py-0.5 text-[8px] font-semibold text-white backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-linkup-success" />
-              Online
-            </span>
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-linkup-blue text-white shadow shadow-linkup-blue/40">
-              <Check size={10} strokeWidth={3} />
-            </span>
-          </div>
-
-          {/* Center avatar visual */}
-          <div className="pointer-events-none flex h-[56%] items-center justify-center pt-4">
-            <Avatar seed={5} size="h-24 w-24" ring="ring-4 ring-white/25" />
-          </div>
-
-          {/* Cinematic bottom scrim */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[66%]"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(10,10,24,0) 0%, rgba(10,10,24,0.62) 34%, rgba(10,10,24,0.94) 72%, #0A0A18 100%)',
-            }}
-          />
-
-          {/* Bottom Editorial BioPreviewWidget + Sculpted 3-Button Action Dock */}
-          <div className="absolute inset-x-3 bottom-3 z-20">
-            {/* Name + Color-coded Gender/Age Pill + VIP-X badge */}
-            <div className="flex items-center gap-1.5">
-              <span className="font-display text-base font-bold leading-none text-white">Sana</span>
-              <span className="inline-flex items-center gap-0.5 rounded-full border border-[#FF5CA8]/50 bg-[#FF5CA8]/20 px-1.5 py-0.5 text-[8px] font-bold text-white">
-                <span className="text-[#FF5CA8]">♀</span> 24
-              </span>
-              <span className="rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1.5 py-[1px] text-[6.5px] font-bold italic text-white">
-                VIP-X
-              </span>
-            </div>
-
-            {/* Frosted Country Flag Pill + Occupation Pill */}
-            <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[8px]">
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2 py-0.5 font-semibold text-white">
-                🇯🇵 Osaka, Japan
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/10 px-2 py-0.5 text-white/90">
-                Product Designer
-              </span>
-            </div>
-
-            {/* Language fluency strip */}
-            <div className="mt-1.5 flex items-center justify-between text-[8px] text-white/90">
-              <span>🇯🇵 Native · 🇺🇸 English</span>
-              <span className="flex gap-0.5">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <span key={n} className={`h-1 w-2.5 rounded-full ${n <= 3 ? 'bg-linkup-cyan' : 'bg-white/15'}`} />
+              {/* Story-style segmented photo progress bar */}
+              <div className="pointer-events-none absolute inset-x-3 top-2 z-20 flex gap-1">
+                {photoGradients.map((_, idx) => (
+                  <span
+                    key={idx}
+                    className={`h-[2.5px] flex-1 rounded-full transition ${
+                      idx === photoIdx ? 'bg-white' : 'bg-white/30'
+                    }`}
+                  />
                 ))}
-              </span>
+              </div>
+
+              {/* Top-left Boosted pill */}
+              <div className="pointer-events-none absolute left-2.5 top-4 z-20">
+                <span className="inline-flex items-center gap-0.5 rounded-full border border-linkup-magenta/60 bg-black/50 px-1.5 py-0.5 text-[7.5px] font-bold text-white backdrop-blur-sm">
+                  <Zap size={8} className="text-[#E040FB]" /> Boosted
+                </span>
+              </div>
+
+              {/* Top-right Online + Veriff badge */}
+              <div className="pointer-events-none absolute right-2.5 top-4 z-20 flex items-center gap-1">
+                <span className="inline-flex items-center gap-1 rounded-full border border-linkup-success/55 bg-black/50 px-1.5 py-0.5 text-[7.5px] font-semibold text-white backdrop-blur-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-linkup-success" />
+                  Online
+                </span>
+                <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-linkup-blue text-white shadow shadow-linkup-blue/40">
+                  <Check size={9} strokeWidth={3} />
+                </span>
+              </div>
+
+              {/* Center portrait */}
+              <div className="pointer-events-none flex h-full items-center justify-center pt-2">
+                <Avatar seed={5} size={expanded ? 'h-16 w-16' : 'h-20 w-20'} ring="ring-4 ring-white/25" />
+              </div>
+
+              {/* Bottom transition scrim melting into dark profile body */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-12"
+                style={{
+                  background: 'linear-gradient(180deg, rgba(14,13,32,0) 0%, rgba(14,13,32,0.75) 60%, #0E0D20 100%)',
+                }}
+              />
             </div>
 
-            {/* 2-line bio */}
-            <p className="mt-1.5 line-clamp-2 text-[8.5px] leading-snug text-white/80">
-              Product designer in Osaka looking for language partners, travel stories &amp; genuine connections.
-            </p>
+            {/* 2. Middle Identity, Location, Languages & Bio Section (BioPreviewWidget) */}
+            <div className="flex flex-1 flex-col justify-between px-3 pb-2.5 pt-1">
+              <div>
+                {/* Name + Color-coded Gender/Age Pill + VIP-X badge */}
+                <div className="flex items-center gap-1.5">
+                  <span className="font-display text-[15px] font-extrabold leading-none text-white">Sana</span>
+                  <span className="inline-flex items-center gap-0.5 rounded-full border border-[#FF5CA8]/45 bg-[#FF5CA8]/20 px-1.5 py-0.5 text-[7.5px] font-bold text-white">
+                    <span className="text-[#FF5CA8]">♀</span> 24
+                  </span>
+                  <span className="rounded-full bg-gradient-to-r from-linkup-blue via-linkup-magenta to-linkup-orange px-1.5 py-[1px] text-[6.5px] font-bold italic text-white">
+                    VIP-X
+                  </span>
+                </div>
 
-            {/* Sculpted Action Dock: Pass (✕) · Expand (⌃) · Heart (♥) */}
-            <div className="mt-2.5 flex items-center justify-center gap-3.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-[#FF6B81]">
-                <X size={17} strokeWidth={2.5} />
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/90">
-                <ChevronUp size={16} />
-              </span>
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#FF3CAC] to-[#7C3AED] text-white shadow-lg shadow-[#FF3CAC]/40">
-                <Heart size={16} className="fill-white text-white" />
-              </span>
+                {/* Frosted Country Flag Pill + Occupation Pill */}
+                <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[7.5px]">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2 py-0.5 font-semibold text-white">
+                    🇯🇵 Osaka, Japan
+                  </span>
+                  <span className="rounded-full border border-white/15 bg-white/[0.08] px-2 py-0.5 text-white/90">
+                    Product Designer
+                  </span>
+                </div>
+
+                {/* Spoken & Learning Languages (EnhancedLanguageBadge style) */}
+                <div className="mt-1.5 flex items-center gap-1.5 text-[7.5px] text-white/90">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-white/[0.06] px-1.5 py-0.5 font-semibold">
+                    JP <span className="h-1 w-3.5 rounded-full bg-linkup-success" />
+                  </span>
+                  <span className="text-white/40">→</span>
+                  <span className="inline-flex items-center gap-1 rounded-md bg-white/[0.06] px-1.5 py-0.5 font-semibold">
+                    EN
+                    <span className="flex gap-0.5">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <span key={n} className={`h-1 w-1 rounded-full ${n <= 3 ? 'bg-linkup-purple-light' : 'bg-white/20'}`} />
+                      ))}
+                    </span>
+                  </span>
+                </div>
+
+                {/* Readable Bio */}
+                <p className="mt-1.5 line-clamp-2 text-[8.5px] leading-snug text-white/85">
+                  Product designer in Osaka looking for language partners, travel stories &amp; genuine connections.
+                </p>
+
+                {/* Inline Expandable About Me breakdown */}
+                {expanded && (
+                  <div className="mt-1.5 flex flex-wrap gap-1 border-t border-white/10 pt-1.5 text-[7px] text-white/80">
+                    <span className="rounded-full bg-white/10 px-1.5 py-0.5">✨ ENFP</span>
+                    <span className="rounded-full bg-white/10 px-1.5 py-0.5">♓ Pisces · Dragon</span>
+                    <span className="rounded-full bg-white/10 px-1.5 py-0.5">🎨 Design &amp; Ramen</span>
+                  </div>
+                )}
+              </div>
+
+              {/* 3. Sculpted Bottom Action Dock: Pass (✕) · Expand (⌃) · Heart (♥) */}
+              <div className="mt-2 flex items-center justify-center gap-3.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-[#FF6B81]">
+                  <X size={16} strokeWidth={2.5} />
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setExpanded((e) => !e)}
+                  aria-label={expanded ? 'Collapse About Me' : 'Expand About Me'}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full border transition ${
+                    expanded
+                      ? 'border-linkup-purple-light/55 bg-linkup-purple/25 text-white'
+                      : 'border-white/15 bg-white/10 text-white/90 hover:bg-white/15'
+                  }`}
+                >
+                  <ChevronUp size={15} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
+                </button>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#FF3CAC] to-[#7C3AED] text-white shadow-lg shadow-[#FF3CAC]/40">
+                  <Heart size={15} className="fill-white text-white" />
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -374,15 +424,23 @@ function ConnectScreen() {
   );
 }
 
-/** Mirrors moments_screen.dart + post_card.dart + shorts_screen.dart + short_card.dart */
+/** Mirrors moments_screen.dart + story_strip.dart + post_card.dart + shorts_screen.dart + short_card.dart */
 function MomentsScreen() {
   const [feedTab, setFeedTab] = useState('For You');
   const [mode, setMode] = useState('moments');
+  const [storiesExpanded, setStoriesExpanded] = useState(true);
   const [shortPaused, setShortPaused] = useState(false);
   const [shortLiked, setShortLiked] = useState(true);
   const [shortBookmarked, setShortBookmarked] = useState(false);
 
   const feedTabs = ['For You', 'Following', 'Subscribed'];
+  const stories = [
+    { seed: 0, name: 'My Story', own: true, unseen: false },
+    { seed: 5, name: 'Sana', unseen: true },
+    { seed: 2, name: 'Jiho', unseen: true },
+    { seed: 3, name: 'Lucía', unseen: true },
+    { seed: 4, name: 'Ravi', unseen: false },
+  ];
 
   return (
     <ScreenShell>
@@ -405,6 +463,64 @@ function MomentsScreen() {
           </span>
           <SquarePen size={15} className="shrink-0 text-white/90" />
         </div>
+
+        {/* Collapsible Story Ring Strip (story_strip.dart — hidden in Shorts mode) */}
+        {mode === 'moments' && (
+          <div className="shrink-0 px-3 pb-1">
+            <div className="flex items-center pb-1">
+              <button
+                type="button"
+                onClick={() => setStoriesExpanded((e) => !e)}
+                aria-label={storiesExpanded ? 'Collapse Stories' : 'Expand Stories'}
+                className="flex h-5 w-5 items-center justify-center rounded-md border border-linkup-purple/45 bg-linkup-purple/20 text-white transition hover:bg-linkup-purple/35"
+              >
+                {storiesExpanded ? <Minus size={11} /> : <Plus size={11} />}
+              </button>
+              <span className="ml-2 font-display text-[11px] font-bold text-white/90">Stories</span>
+              {!storiesExpanded && (
+                <span className="brand-gradient ml-2 rounded-full px-1.5 py-[1px] text-[7.5px] font-bold text-white">
+                  3 new
+                </span>
+              )}
+            </div>
+
+            {storiesExpanded && (
+              <div className="flex items-start gap-2 overflow-hidden pb-0.5">
+                {stories.map((s) => (
+                  <div key={s.name} className="flex w-[46px] shrink-0 flex-col items-center">
+                    <div className="relative">
+                      <div
+                        className={`rounded-full p-[1.5px] ${
+                          s.unseen
+                            ? 'brand-gradient'
+                            : s.own
+                              ? 'border border-white/15'
+                              : 'border border-white/25'
+                        }`}
+                      >
+                        <div className="rounded-full bg-[#0A0A1A] p-[1.5px]">
+                          <Avatar seed={s.seed} size="h-9 w-9" />
+                        </div>
+                      </div>
+                      {s.own && (
+                        <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-gradient-to-br from-linkup-purple to-linkup-purple-light text-white ring-2 ring-[#0A0A1A]">
+                          <Plus size={8} strokeWidth={3} />
+                        </span>
+                      )}
+                    </div>
+                    <span
+                      className={`mt-1 w-full truncate text-center text-[7.5px] leading-tight ${
+                        s.unseen ? 'font-semibold text-white/90' : s.own ? 'text-white/85' : 'text-white/50'
+                      }`}
+                    >
+                      {s.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Tab row: Side-scrollable For You / Following / Subscribed + clickable Moments/Shorts pill */}
         <div className="flex shrink-0 items-center gap-1.5 border-b border-white/10 px-3 pb-1.5">
@@ -485,7 +601,7 @@ function MomentsScreen() {
               <p className="mb-2 text-[9.5px] leading-snug text-white/90">
                 Finally ordered ramen in Japanese without switching to English! 🍜✨ <span className="text-linkup-cyan">#ramen</span>
               </p>
-              <div className="h-24 rounded-xl bg-gradient-to-br from-linkup-orange via-linkup-magenta to-linkup-purple" />
+              <div className="h-20 rounded-xl bg-gradient-to-br from-linkup-orange via-linkup-magenta to-linkup-purple" />
               <div className="mt-2 flex items-center justify-between text-[9px] text-linkup-muted">
                 <div className="flex items-center gap-3">
                   <span>❤️ 214</span>
@@ -812,7 +928,7 @@ function MessagesScreen() {
                       </div>
                       <p className="min-w-0 flex-1 truncate font-display text-[9px] font-bold text-white">{g.name}</p>
                       {g.unread > 0 && (
-                        <span className={`shrink-0 rounded-full px-1 text-[7px] font-bold text-white ${accentBg}`}>
+                        <span className="shrink-0 rounded-full bg-linkup-error px-1 text-[7px] font-bold text-white">
                           {g.unread}
                         </span>
                       )}
@@ -1042,11 +1158,12 @@ function ProfileScreen() {
   );
 }
 
-const SCREENS = { rooms: RoomsScreen, connect: ConnectScreen, moments: MomentsScreen, messages: MessagesScreen, profile: ProfileScreen };
-const NAV_ORDER = ['messages', 'connect', 'moments', 'rooms', 'profile'];
+const SCREENS = { messages: MessagesScreen, rooms: RoomsScreen, moments: MomentsScreen, connect: ConnectScreen, profile: ProfileScreen };
+// Mirrors lib/screens/main_shell.dart & lib/widgets/bottom_nav_bar.dart exact order
+const NAV_ORDER = ['messages', 'rooms', 'moments', 'connect', 'profile'];
 
 export default function AppPreviewSection() {
-  const [active, setActive] = useState('rooms');
+  const [active, setActive] = useState('messages');
   const tab = APP_TABS.find((t) => t.id === active);
   const Screen = SCREENS[active];
 
@@ -1111,8 +1228,8 @@ export default function AppPreviewSection() {
             )}
             {active === 'moments' && (
               <div className="card mt-8 flex items-center gap-4 p-4">
-                <Play className="text-linkup-magenta" />
-                <p className="text-sm text-white/80">Shorts plays vertical videos full screen. Swipe to the next one, like, comment, or send a gift.</p>
+                <Play className="shrink-0 text-linkup-magenta" />
+                <p className="text-sm text-white/80">Post 24-hour <b>Stories</b> right above your feed, save highlights to permanent profile <b>Storyboards</b>, or swipe through full-screen vertical <b>Shorts</b>.</p>
               </div>
             )}
             {active === 'messages' && (

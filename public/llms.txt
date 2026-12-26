@@ -23,19 +23,19 @@
 - Includes one-tap Copy Full Setup, stream key reset & automatic revocation on room end, transparent token-protected OBS Browser Source overlays (Combined Chat + Gift Alerts, Live Chat Feed Only, Gift & Goodie Bag Alerts Only; private whispers never exposed), and echo-free Mobile Companion Mode for live chat, moderation, Goodie Bags, and AI Live Captions.
 - Real-time chat, live gifting, viewer lists, Host Fanclubs, and VIP-X Saved Live Streams (7-day private replays, Clip Editor to Moments/Shorts, and download to device).
 
-### 3. LINK Connections (Global & Local Discovery)
-- Redesigned full-bleed editorial LINK profile cards with story-style multi-photo navigation, country flag & occupation pills, color-coded gender/age capsules, and Pass / Expand / Heart action dock (VIP-X exclusive with completed profile).
-- Global discovery works immediately without Location Services; Location Services is only required when switching to Local km-range discovery.
+### 3. LINK Connections (Global, Local & Multi-Country Discovery)
+- Redesigned Blue-Purple-Pink gradient LINK profile cards with up to 6 photos, story-style multi-photo navigation, country flag & occupation pills, color-coded gender/age capsules, inline expandable About Me, and Pass / Expand / Heart action dock (VIP-X exclusive with completed profile).
+- Global discovery works immediately without Location Services; switch to Local km-range discovery with Location Services or filter up to 5 specific countries with the VIP-X LINK Country Filter.
 - Strictly for real people only — AI personas, bots, and fabricated identities are prohibited.
-- Rich profiles featuring native and learning languages (1–5 fluency scale), MBTI, zodiac sign, blood type, occupation, hobbies, and places visited.
-- Global/Local range and gender filters, Profile Boosts, VIP-X priority discovery, Hearts (see who liked your profile), and VIP-X Lifetime LinkUP Gradient profile name.
+- Rich profiles featuring native and learning languages (1–5 fluency scale), MBTI, zodiac sign (Celestial & Chinese), blood type, occupation, hobbies, and places visited.
+- Global/Local/Country range and gender filters, Profile Boosts, VIP-X priority discovery, Hearts (see who liked your profile), and VIP-X Lifetime Gradient Profile Name.
 
 ### 4. Language Learning & Exchange (19 Languages + AI Translation)
 - Supports 19 profile languages: English, Japanese, Spanish, French, German, Korean, Chinese (Simplified), Chinese (Traditional), Portuguese, Arabic, Russian, Italian, Hindi, Thai, Vietnamese, Turkish, Indonesian, Dutch, and Swedish.
 - Real-time AI chat translation inside Direct Messages, Moment/Short post translation, voice message transcription, and AI live captions in Voice Rooms.
 
-### 5. Moments, Shorts & Messaging
-- Share photos, text posts, and full-screen vertical Shorts videos across For You and Following feeds.
+### 5. Moments, Stories, Shorts & Messaging
+- Share 24-hour Stories (collapsible Stories ring strip with LinkUP Gradient unseen rings right above the Moments feed), permanent profile Storyboards (1 Free, 5 VIP, 10 VIP-X), photo/text Moments, and full-screen vertical Shorts videos across For You, Following, and Subscribed feeds.
 - Direct Messages and group chats with AI translation, voice messages, room invites, self-destructing messages (VIP), and Block Unknown Chat protection.
 
 ### 6. LINK Relationships & Host Fanclubs
