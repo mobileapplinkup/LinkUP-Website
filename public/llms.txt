@@ -6,7 +6,7 @@
 - Support: support@linkupmobile.xyz
 - Platforms: iOS (Apple App Store), Android (Google Play & Direct Android APK)
 - Android Package: com.linkup.linkup
-- Pricing: Free to download and use; optional VIP ($9.99/mo, $100/yr, or $250 lifetime in-app; 10% off on web) and VIP-X ($20/mo, $200/yr, or $500 lifetime in-app; 10% off on web); +10% bonus LT Tokens & Paid Diamonds on web top-ups
+- Pricing: Free to download and use (1 Storyboard, 5 AI translations/day, 1 language interest, 2 hr/day Voice Room & Live Stream); optional VIP ($9.99/mo, $100/yr, or $250 lifetime in-app; 10% off on web — 5 Storyboards, 5x room exposure, 25% Boost Discount, Enhanced Broadcasting, ad-free, creator payouts) and VIP-X ($20/mo, $200/yr, or $500 lifetime in-app; 10% off on web — 10 Storyboards, 10x room exposure, LINK Connections, LINK Country Filter up to 5 countries, GIF Profile Picture, unlimited AI Live Captions, Save Live Streams, Messages Memory, Gradient Profile Name on Lifetime); +10% bonus LT Tokens & Paid Diamonds on web top-ups
 
 ## Core Features
 

@@ -313,45 +313,74 @@ export const VIP_PRICES = {
   },
 };
 
-// lib/services/vip_feature_service.dart + profile_screen.dart — values: true | false | string
-export const FEATURE_MATRIX = [
-  { feature: 'AI translations', free: '5 / day', vip: 'Unlimited', vipx: 'Unlimited' },
-  { feature: 'Voice & live room time', free: '2 hrs / day', vip: 'Unlimited', vipx: 'Unlimited' },
-  { feature: 'Learning languages', free: '1', vip: '3', vipx: '3' },
-  { feature: 'Room exposure', free: '1×', vip: '5×', vipx: '10×' },
-  { feature: 'Diamonds earned on gifts', free: '10%', vip: 'Up to 60%', vipx: 'Up to 60%' },
-  { feature: 'Diamond → Token exchange', free: '1 : 1', vip: '1 : 1.3', vipx: '1 : 1.3' },
-  { feature: 'Long Moments posts', free: '250 chars', vip: '20,000 chars', vipx: '20,000 chars' },
-  { feature: 'Private rooms & live streams', free: false, vip: 'Lv. 20+ Gift', vipx: 'Lv. 20+ Gift' },
-  { feature: 'See profile visitors', free: false, vip: true, vipx: true },
-  { feature: 'Hide your visits', free: false, vip: true, vipx: true },
-  { feature: 'Filter by gender & location', free: false, vip: true, vipx: true },
-  { feature: 'Double points days (1st & 15th)', free: false, vip: true, vipx: true },
-  { feature: 'Custom chat backgrounds', free: false, vip: true, vipx: true },
-  { feature: 'Premium gifts', free: false, vip: true, vipx: true },
-  { feature: 'Send a gift with a message', free: false, vip: true, vipx: true },
-  { feature: 'Pay-to-unlock posts', free: false, vip: true, vipx: true },
-  { feature: 'Self-destructing messages', free: false, vip: true, vipx: true },
-  { feature: 'Block Unknown Chat', free: false, vip: true, vipx: true },
-  { feature: 'Creator payouts', free: false, vip: true, vipx: true },
-  { feature: 'Ad-free', free: false, vip: true, vipx: true },
-  { feature: 'AI live captions', free: false, vip: false, vipx: 'Unlimited' },
-  { feature: 'Save live streams (watch, clip & download)', free: false, vip: false, vipx: true },
-  { feature: 'See who liked your profile (Hearts)', free: false, vip: false, vipx: true },
-  { feature: 'LINK Connections & Identity badge', free: false, vip: false, vipx: true },
-  { feature: 'Message memory & chat sync', free: false, vip: false, vipx: true },
-  { feature: 'LinkUP Gradient profile name', free: false, vip: false, vipx: 'Lifetime' },
+// lib/screens/profile/profile_screen.dart (_VipUpgradeSection._buildBenefitRows) + vip_feature_service.dart
+// Ordered strictly: Included in Free → VIP & VIP-X → VIP-X Exclusive.
+// Cell values: true | false | string
+export const FEATURE_SECTIONS = [
+  {
+    id: 'free',
+    title: 'Included in Free',
+    rows: [
+      { feature: 'Storyboard', free: '1', vip: '5', vipx: '10' },
+      { feature: 'AI Translations', free: '5 / day', vip: 'Unlimited', vipx: 'Unlimited' },
+      { feature: 'Language Interest', free: '1', vip: '3', vipx: '3' },
+      { feature: 'Voice Room', free: '2 hrs / day', vip: 'Unlimited', vipx: 'Unlimited' },
+      { feature: 'Live Stream', free: '2 hrs / day', vip: 'Unlimited', vipx: 'Unlimited' },
+      { feature: 'Diamonds earned on gifts', free: '10%', vip: 'Up to 60%', vipx: 'Up to 60%' },
+      { feature: 'Diamond → Token exchange', free: '1 : 1', vip: '1 : 1.3', vipx: '1 : 1.3' },
+      { feature: 'Long Moments posts', free: '250 chars', vip: '20,000 chars', vipx: '20,000 chars' },
+      { feature: 'Ads', free: 'Yes', vip: 'No ads', vipx: 'No ads' },
+    ],
+  },
+  {
+    id: 'vip',
+    title: 'VIP & VIP-X',
+    rows: [
+      { feature: 'Room Exposure', free: false, vip: '5×', vipx: '10×' },
+      { feature: 'Boost Discount', free: false, vip: '25% Off', vipx: '25% Off' },
+      { feature: 'Enhanced Broadcasting', free: false, vip: true, vipx: true },
+      { feature: 'View Visitors', free: false, vip: true, vipx: true },
+      { feature: 'Hide Your Visits', free: false, vip: true, vipx: true },
+      { feature: 'Double Points Days (1st & 15th)', free: false, vip: true, vipx: true },
+      { feature: 'Filter by Gender', free: false, vip: true, vipx: true },
+      { feature: 'Filter by Location', free: false, vip: true, vipx: true },
+      { feature: 'Pay-to-Unlock Posting', free: false, vip: true, vipx: true },
+      { feature: 'Destructive Messages', free: false, vip: true, vipx: true },
+      { feature: 'Monetization (Creator Payouts)', free: false, vip: true, vipx: true },
+      { feature: 'Premium Gifts', free: false, vip: true, vipx: true },
+      { feature: 'Gift to Message', free: false, vip: true, vipx: true },
+      { feature: 'Custom Chat Backgrounds', free: false, vip: true, vipx: true },
+      { feature: 'Block Unknown Chat', free: false, vip: true, vipx: true },
+      { feature: 'Private Rooms & Live Streams', free: false, vip: 'Lv. 20+ Gift', vipx: 'Lv. 20+ Gift' },
+    ],
+  },
+  {
+    id: 'vipx',
+    title: 'VIP-X Exclusive',
+    rows: [
+      { feature: 'LINK Connections', free: false, vip: false, vipx: true },
+      { feature: 'LINK Country Filter', free: false, vip: false, vipx: 'Up to 5' },
+      { feature: 'GIF Profile Picture', free: false, vip: false, vipx: true },
+      { feature: 'AI Live Captions', free: false, vip: false, vipx: 'Unlimited' },
+      { feature: 'Save Live Streams (watch, clip & download)', free: false, vip: false, vipx: true },
+      { feature: 'Messages Memory', free: false, vip: false, vipx: true },
+      { feature: 'See Who Liked Your Profile (Hearts)', free: false, vip: false, vipx: true },
+      { feature: 'Gradient Profile Name', free: false, vip: false, vipx: 'Lifetime' },
+    ],
+  },
 ];
 
-// lib/screens/connect/widgets/vip_x_upgrade_sheet.dart + vip_feature_service.dart + account_settings_screen.dart
+export const FEATURE_MATRIX = FEATURE_SECTIONS.flatMap((section) => section.rows);
+
+// lib/screens/connect/widgets/vip_x_upgrade_sheet.dart + profile_screen.dart + vip_feature_service.dart
 export const VIPX_EXTRAS = [
-  'Unlimited AI live captions in Voice & Live rooms',
-  'Save live streams — watch, clip to Moments/Shorts & download',
+  '10 Storyboards & GIF Profile Picture',
+  'LINK Connections & LINK Country Filter (up to 5 countries)',
+  'Unlimited AI Live Captions in Voice & Live rooms',
+  'Save Live Streams — watch, clip to Moments/Shorts & download',
   'See who liked your profile (Hearts tab)',
-  'LINK Connections, unlimited likes & Identity Verification badge',
-  'View all photos, extended profiles & priority discovery',
-  'Message memory & chat sync',
-  'LinkUP Gradient profile name (VIP-X Lifetime)',
+  'Messages Memory & chat sync',
+  'Gradient Profile Name (VIP-X Lifetime)',
   'Priority support',
 ];
 

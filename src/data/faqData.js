@@ -21,6 +21,6 @@ export const FAQS = [
   },
   {
     q: 'Is LinkUp free to download on iPhone and Android?',
-    a: 'Yes, LinkUp is free to join and use on iOS (App Store) and Android (Google Play or direct Android APK). Optional VIP and VIP-X memberships unlock unlimited AI translation, unlimited room time, higher room exposure, creator payout tools, and VIP-X extras like unlimited AI live captions, Saved Live Streams (watch, clip & download), LINK Connections discovery, seeing who liked your profile, and a LinkUP Gradient profile name on VIP-X Lifetime.',
+    a: 'Yes, LinkUp is free to join and use on iOS (App Store) and Android (Google Play or direct Android APK). Optional VIP and VIP-X memberships unlock more Storyboards (5 on VIP, 10 on VIP-X), unlimited AI translation, unlimited Voice Room & Live Stream time, 5×/10× room exposure, 25% off Boosts, Enhanced Broadcasting, creator payout tools, and VIP-X exclusives including LINK Connections, LINK Country Filter (up to 5 countries), GIF Profile Picture, unlimited AI live captions, Saved Live Streams (watch, clip & download), Messages Memory, seeing who liked your profile, and a Gradient Profile Name on VIP-X Lifetime.',
   },
 ];

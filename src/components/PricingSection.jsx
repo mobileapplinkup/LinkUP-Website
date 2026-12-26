@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { httpsCallable } from 'firebase/functions';
-import { Check, CheckCircle2, CreditCard, Loader2, Minus, ShieldCheck, Sparkles } from 'lucide-react';
-import { FEATURE_MATRIX, VIP_PRICES, VIPX_EXTRAS } from '../data/linkupData.js';
+import { Check, CheckCircle2, CreditCard, Loader2, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { FEATURE_SECTIONS, VIP_PRICES, VIPX_EXTRAS } from '../data/linkupData.js';
 import { functions, isFirebaseConfigured } from '../lib/firebase.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { SectionHeader } from './ui.jsx';
@@ -15,10 +15,32 @@ const BILLING = [
 
 const fmtUsd = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
-function Cell({ value }) {
-  if (value === true) return <Check size={18} className="mx-auto text-linkup-success" aria-label="Included" />;
-  if (value === false) return <Minus size={18} className="mx-auto text-white/25" aria-label="Not included" />;
-  return <span className="text-sm font-semibold">{value}</span>;
+const TIER_TEXT = {
+  free: 'text-white/75',
+  vip: 'text-linkup-orange',
+  vipx: 'text-linkup-purple-light',
+};
+
+const TIER_CHECK = {
+  free: 'text-linkup-success',
+  vip: 'text-linkup-orange',
+  vipx: 'text-linkup-purple-light',
+};
+
+const SECTION_BANNER = {
+  free: 'bg-white/[0.06] text-white/80',
+  vip: 'bg-linkup-orange/10 text-linkup-orange',
+  vipx: 'bg-linkup-purple-light/15 text-linkup-purple-light',
+};
+
+function Cell({ value, tier }) {
+  if (value === true) {
+    return <Check size={18} className={`mx-auto ${TIER_CHECK[tier]}`} aria-label="Included" />;
+  }
+  if (value === false) {
+    return <X size={16} className="mx-auto text-linkup-error/80" aria-label="Not included" />;
+  }
+  return <span className={`text-sm font-semibold ${TIER_TEXT[tier]}`}>{value}</span>;
 }
 
 function BillingToggle({ value, onChange, label }) {
@@ -183,10 +205,10 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
             suffix=""
             desc="Everything you need to get started."
             features={[
+              '1 Storyboard, Moments, Shorts & messages',
               '5 AI translations a day',
-              '2 hours of room time a day',
-              '1 learning language',
-              'Moments, Shorts & messages',
+              '2 hrs / day Voice Rooms & Live Streams',
+              '1 language interest',
               'Earn diamonds at 10%',
             ]}
             cta="Download free"
@@ -201,12 +223,12 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
             highlight
             badge={vipMeta.badge ? `${vipMeta.badge} · 10% Off Web` : 'Best for creators · 10% Off'}
             features={[
-              'Unlimited AI translation',
-              'Unlimited room time & 5× room exposure',
-              '3 learning languages',
-              'See and hide profile visits',
-              'Custom chat backgrounds & premium gifts',
-              'Creator payouts (up to 60% diamond rate)',
+              '5 Storyboards & 25% off Boosts',
+              'Unlimited AI translations & 3 language interests',
+              'Unlimited Voice Rooms, Live Streams & 5× room exposure',
+              'Enhanced Broadcasting (OBS Desktop)',
+              'View & hide profile visitors, gender & location filters',
+              'Creator payouts (up to 60% diamond rate) & premium gifts',
               'Block Unknown Chat & ad-free',
             ]}
             cta={user ? `Get VIP (${fmtUsd(vipPrice.web)}${vipMeta.suffix})` : 'Sign in for 10% off VIP'}
@@ -258,27 +280,47 @@ export default function PricingSection({ onDownload, onOpenAuth }) {
           </span>
         </div>
 
-        {/* Comparison table */}
+        {/* Comparison infographic (Free → VIP & VIP-X → VIP-X Exclusive) */}
         <div className="card mt-14 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left">
-            <caption className="sr-only">Plan comparison</caption>
+            <caption className="sr-only">Free vs VIP vs VIP-X plan comparison</caption>
             <thead>
               <tr className="border-b border-white/10">
-                <th scope="col" className="p-4 font-display text-lg">Compare plans</th>
-                <th scope="col" className="w-32 p-4 text-center font-display">Free</th>
+                <th scope="col" className="p-4 font-display text-lg">Benefits</th>
+                <th scope="col" className="w-32 p-4 text-center font-display text-linkup-muted">Free</th>
                 <th scope="col" className="w-32 p-4 text-center font-display text-linkup-orange">VIP</th>
                 <th scope="col" className="w-32 p-4 text-center font-display"><span className="brand-text italic">VIP-X</span></th>
               </tr>
             </thead>
             <tbody>
-              {FEATURE_MATRIX.map((row, i) => (
-                <Fragment key={row.feature}>
-                  <tr className={`border-b border-white/5 ${i % 2 ? 'bg-white/[0.015]' : ''}`}>
-                    <th scope="row" className="p-4 text-sm font-medium text-white/85">{row.feature}</th>
-                    <td className="p-4 text-center"><Cell value={row.free} /></td>
-                    <td className="p-4 text-center"><Cell value={row.vip} /></td>
-                    <td className="p-4 text-center"><Cell value={row.vipx} /></td>
+              {FEATURE_SECTIONS.map((section) => (
+                <Fragment key={section.id}>
+                  <tr>
+                    <th
+                      colSpan={4}
+                      scope="colgroup"
+                      className="px-4 pb-1.5 pt-4 text-left"
+                    >
+                      <div
+                        className={`rounded-lg px-3 py-1.5 font-display text-xs font-extrabold uppercase tracking-wider ${SECTION_BANNER[section.id]}`}
+                      >
+                        {section.title}
+                      </div>
+                    </th>
                   </tr>
+                  {section.rows.map((row, i) => (
+                    <tr
+                      key={row.feature}
+                      className={`border-b border-white/5 ${i % 2 === 0 ? 'bg-white/[0.02]' : ''}`}
+                    >
+                      <th scope="row" className="px-4 py-3.5 text-sm font-medium text-white/85">
+                        {row.feature}
+                      </th>
+                      <td className="px-4 py-3.5 text-center"><Cell value={row.free} tier="free" /></td>
+                      <td className="px-4 py-3.5 text-center"><Cell value={row.vip} tier="vip" /></td>
+                      <td className="px-4 py-3.5 text-center"><Cell value={row.vipx} tier="vipx" /></td>
+                    </tr>
+                  ))}
                 </Fragment>
               ))}
             </tbody>
