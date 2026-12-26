@@ -6,7 +6,6 @@ import { DiamondIcon, LinkTokenIcon, Logo, fmt, fmtDiamonds } from './ui.jsx';
 const LINKS = [
   { href: '#features', label: 'Features' },
   { href: '#broadcast', label: 'Broadcasting' },
-  { href: '#links', label: 'LINK & Fanclubs' },
   { href: '#topup', label: 'Top Up' },
   { href: '#pricing', label: 'VIP & Pricing' },
   { href: '#safety', label: 'Safety' },
